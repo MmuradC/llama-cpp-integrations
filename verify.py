@@ -30,6 +30,7 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Verify an integrations-panel installation")
     parser.add_argument("tree", type=Path)
     parser.add_argument("--quiet", action="store_true", help="only print failures and the summary")
+    parser.add_argument("--no-ui-dist", action="store_true", help="do not require the embedded UI bundle (installs made with install.py --no-ui-dist)")
     args = parser.parse_args(argv)
 
     root = args.tree.expanduser().resolve()
@@ -83,8 +84,11 @@ def main(argv: list[str]) -> int:
 
     dist = root / "ui" / "apps" / "chat" / "dist"
     has_dist = (dist / "index.html").is_file()
-    ok("embedded UI bundle", has_dist,
-       "prebuilt ui/apps/chat/dist" if has_dist else "missing; rebuild with npm or reinstall with ui-dist")
+    if args.no_ui_dist and not has_dist:
+        print("skip  embedded UI bundle  [--no-ui-dist]")
+    else:
+        ok("embedded UI bundle", has_dist,
+           "prebuilt ui/apps/chat/dist" if has_dist else "missing; rebuild with npm or reinstall with ui-dist")
 
     venv = root / "panel" / "backend" / ".venv"
     python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")

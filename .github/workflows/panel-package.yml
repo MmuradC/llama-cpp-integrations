@@ -64,11 +64,11 @@ jobs:
 
       - name: Install into the pinned checkout
         shell: bash
-        run: python install.py "$LLAMA_TREE" --setup-backend
+        run: python install.py "$LLAMA_TREE" --setup-backend --no-ui-dist
 
       - name: Verify the installation
         shell: bash
-        run: python verify.py "$LLAMA_TREE"
+        run: python verify.py "$LLAMA_TREE" --no-ui-dist
 
       - name: Backend tests
         shell: bash
