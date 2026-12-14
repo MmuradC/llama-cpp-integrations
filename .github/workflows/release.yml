@@ -27,7 +27,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-22.04, target: linux-x86_64, binary: bin/llama-server }
-          - { os: macos-14, target: macos-arm64, binary: bin/llama-server }
+          - { os: macos-26, target: macos-arm64, binary: bin/llama-server }
           - { os: windows-2022, target: windows-x86_64, binary: bin/Release/llama-server.exe }
 
     steps:
@@ -74,6 +74,9 @@ jobs:
 
       - name: Build llama-server
         shell: bash
+        env:
+          # macos-26 builds against the newest SDK; this keeps the binary runnable on older macOS
+          MACOSX_DEPLOYMENT_TARGET: "14.0"
         run: |
           set -euo pipefail
           cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release \
@@ -84,6 +87,10 @@ jobs:
           # the binary must carry the UI: "embedded 0 assets" means it does not
           grep -E "UI: embedded [1-9][0-9]* assets" build.log || {
             echo "::error::llama-server was built without the embedded UI"; exit 1; }
+
+      - name: Show the minimum macOS version of the binary
+        if: runner.os == 'macOS'
+        run: otool -l build/bin/llama-server | grep -A4 LC_BUILD_VERSION
 
       - name: Package
         shell: bash
