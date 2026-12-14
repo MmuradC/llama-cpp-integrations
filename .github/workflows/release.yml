@@ -27,7 +27,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-22.04, target: linux-x86_64, binary: bin/llama-server }
-          - { os: macos-15, target: macos-arm64, binary: bin/llama-server }
+          - { os: macos-14, target: macos-arm64, binary: bin/llama-server }
           - { os: windows-2022, target: windows-x86_64, binary: bin/Release/llama-server.exe }
 
     steps:
