@@ -49,7 +49,7 @@ package uses those instead of shipping its own.
 
 Every page opens as a panel over the chat, so you never lose your place.
 
-**Providers** keeps each remote API's key, usage and model list in one place.
+**Providers** keeps each remote API's key, usage and model list in one place (see [Using remote models](#using-remote-models-api-keys)).
 
 ![Providers page](docs/images/providers.png)
 
@@ -261,6 +261,60 @@ llama-integrations-server -m model.gguf
 ```
 
 For a GPU build, run `LLAMA_CMAKE_FLAGS="-DGGML_CUDA=ON" makepkg -si` (or `-DGGML_VULKAN=ON`).
+
+## Using remote models (API keys)
+
+The package lets you chat with models hosted by other companies next to your local
+ones. Those services charge for their API (some have a small free tier), so each one
+needs **your own API key**. The key is a long secret string you create in your account
+on the provider's website, usually under "API keys" or "Developer". Nothing works
+without it, and the package never sends your keys anywhere except to that provider.
+
+**1. Get a key.** Sign up with the provider you want and create an API key. Copy it
+right away; most sites show it only once. Treat it like a password: do not paste it
+into chats, issues or screenshots, and revoke it on the provider's site if it leaks.
+
+**2. Enter it in the web UI.** Open the UI (`http://127.0.0.1:8080`), then the right
+bar (the round integrations mark on the right edge), then **Providers**, and pick the
+provider. Under **"<provider> API key"** paste the key and press **Save**. The badge
+changes from *not set* to *configured*. The key is written to a file on the machine
+that runs the panel, and it is never sent back to the browser, so you cannot read it
+again there; to replace it, save a new one.
+
+**3. Pin the models you want.** The provider's page lists what its API offers. Pin the
+models you plan to use; the page says whether a pinned model then shows up in the
+chat's model list. Pick one there as you would a local model.
+
+| Provider | Notes |
+|---|---|
+| OpenCode, OpenRouter, NVIDIA NIM, Z.ai | Own pages with usage figures where the provider publishes them |
+| Evren | An OpenAI-compatible endpoint: also put its base URL in `evren.url` next to the key |
+| Groq, SambaNova, Cerebras | Open-weight models on fast hardware; small free tiers or trial credit |
+| Claude, ChatGPT, Gemini, Muse, Grok, MiMo, Qwen, Kimi, DeepSeek | Under **Other Models**: a live model catalogue and pins, one key file each |
+
+**Where the keys are kept.** One file per provider, named `<provider>.key` (for example
+`opencode.key`), in the panel's secrets folder:
+
+| System | Folder |
+|---|---|
+| Linux | `~/.config/mcp-secrets` (follows `XDG_CONFIG_HOME`) |
+| macOS | `~/Library/Application Support/mcp-secrets` |
+| Windows | `%APPDATA%\mcp-secrets` |
+
+The NVIDIA NIM key is `nvidia-nim.key` in the folder above that. You can also create a
+key file by hand (only the key, one line, nothing else); it is read on the next
+request, no restart needed. With `PANEL_CONFIG_DIR` set, the folder is
+`$PANEL_CONFIG_DIR/mcp-secrets`.
+
+**Troubleshooting**
+- **Save is refused when you use the UI from another computer.** On purpose: keys can
+  only be changed from the machine that runs the panel. Enter them in a browser on that
+  machine, or list your laptop's address in `PANEL_TRUSTED_KEY_HOSTS` (see
+  [docs/configuration.md](docs/configuration.md)).
+- **The badge says *configured* but the models do not load.** The provider rejected the
+  key (wrong, expired or without credit). Create a new key and save it again.
+- **A pinned model is missing from the chat's model list.** Not every provider's models
+  can be chatted with yet; the provider's page tells which ones can.
 
 ## Documentation
 
