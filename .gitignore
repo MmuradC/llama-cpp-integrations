@@ -1,0 +1,31 @@
+# release archive built by build_package.py
+dist/
+
+# the built web UI: CI builds it into the release's source package
+/ui-dist/
+
+# live runtime symlinks (the llama.cpp checkout these link to is not published)
+/build
+/MCP
+/models
+/tools
+/assets
+/llama-models.ini
+/panel/backend/.venv
+
+# per-machine state
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.install-backup/
+.install-state.json
+*.bak*
+.DS_Store
+
+# makepkg leftovers
+packaging/aur/src/
+packaging/aur/pkg/
+packaging/aur/integrations/
+packaging/aur/llama.cpp/
+packaging/aur/*.pkg.tar.*

@@ -1,0 +1,1281 @@
+{
+  "package": "llama-cpp-integrations",
+  "package_version": "0.1.0",
+  "base": {
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+    "tag": "v1.1.1",
+    "note": "full-file overlay; per-file hashes are the compatibility gate"
+  },
+  "modules": {
+    "client-tools": [
+      "skills/diagram-creator/SKILL.md",
+      "skills/unity-mcp-efficient/SKILL.md",
+      "ui/apps/chat/src/lib/services/chat.service.ts",
+      "ui/apps/chat/src/lib/stores/agentic/index.svelte.ts",
+      "ui/apps/chat/src/lib/utils/plan.ts",
+      "ui/apps/chat/tests/unit/agentic-client-tools.test.ts",
+      "ui/apps/chat/tests/unit/client-tools.test.ts"
+    ],
+    "server-model-hooks": [
+      "tools/server/server-models-sched.cpp",
+      "tools/server/server-models.cpp",
+      "tools/server/server-models.h"
+    ],
+    "panel-shell": [
+      "ui/apps/chat/src/app.css",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatForm.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDrawer.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDropdown.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormChatDevice.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryBrowser.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerCommand.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlock.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallLine.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/LazyChatMessage.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreen.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenPlan.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/TypedText.svelte",
+      "ui/apps/chat/src/lib/components/app/models/ModelsManager/utils.ts",
+      "ui/apps/chat/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsRow.svelte",
+      "ui/apps/chat/src/lib/enums/chat.enums.ts",
+      "ui/apps/chat/src/lib/hooks/use-chat-form-pickers.svelte.ts",
+      "ui/apps/chat/src/lib/services/client-tools.service.ts",
+      "ui/apps/chat/src/lib/services/host-tools.service.ts",
+      "ui/apps/chat/src/lib/services/memory.service.ts",
+      "ui/apps/chat/src/lib/services/migration.service.ts",
+      "ui/apps/chat/src/lib/services/skills.service.ts",
+      "ui/apps/chat/src/lib/stores/chat/index.svelte.ts",
+      "ui/apps/chat/src/lib/stores/conversations/index.svelte.ts",
+      "ui/apps/chat/src/lib/stores/models-discover/index.svelte.ts",
+      "ui/apps/chat/src/lib/stores/models/index.svelte.ts",
+      "ui/apps/chat/src/lib/stores/models/panel-info.ts",
+      "ui/apps/chat/src/lib/stores/models/props.svelte.ts",
+      "ui/apps/chat/src/lib/stores/reasoning-panel.svelte.ts",
+      "ui/apps/chat/src/lib/stores/relay-retry.svelte.ts",
+      "ui/apps/chat/src/lib/stores/side-sections.svelte.ts",
+      "ui/apps/chat/src/lib/stores/work-panel.svelte.ts",
+      "ui/apps/chat/src/lib/types/chat.d.ts",
+      "ui/apps/chat/src/lib/types/models.d.ts",
+      "ui/apps/chat/src/lib/utils/agentic.ts",
+      "ui/apps/chat/src/lib/utils/chat-commands.ts",
+      "ui/apps/chat/src/lib/utils/chat-delete.ts",
+      "ui/apps/chat/src/lib/utils/chat-media.ts",
+      "ui/apps/chat/src/lib/utils/chat-work.ts",
+      "ui/apps/chat/src/lib/utils/client-tools.ts",
+      "ui/apps/chat/src/lib/utils/host-tools.ts",
+      "ui/apps/chat/src/lib/utils/loop-phase.ts",
+      "ui/apps/chat/src/lib/utils/mcp-fetch.ts",
+      "ui/apps/chat/src/lib/utils/memory-context.ts",
+      "ui/apps/chat/src/lib/utils/notify.ts",
+      "ui/apps/chat/src/lib/utils/reasoning-turns.ts",
+      "ui/apps/chat/src/lib/utils/side-sections.ts",
+      "ui/apps/chat/src/lib/utils/skills-context.ts",
+      "ui/apps/chat/src/lib/utils/tool-call-pairs.ts",
+      "ui/apps/chat/src/lib/utils/tool-context-budget.ts",
+      "ui/apps/chat/src/lib/utils/tool-name-suggest.ts",
+      "ui/apps/chat/src/routes/+layout.svelte",
+      "ui/apps/chat/src/virtual-mcp-panel.d.ts",
+      "ui/apps/chat/tests/unit/agentic-phase.test.ts",
+      "ui/apps/chat/tests/unit/backup-timeout.test.ts",
+      "ui/apps/chat/tests/unit/chat-delete.test.ts",
+      "ui/apps/chat/tests/unit/chat-media.test.ts",
+      "ui/apps/chat/tests/unit/chat-work.test.ts",
+      "ui/apps/chat/tests/unit/host-tools.test.ts",
+      "ui/apps/chat/tests/unit/loop-phase.test.ts",
+      "ui/apps/chat/tests/unit/mcp-fetch.test.ts",
+      "ui/apps/chat/tests/unit/memory-context.test.ts",
+      "ui/apps/chat/tests/unit/message-deletion.test.ts",
+      "ui/apps/chat/tests/unit/model-auto-pick-remote.test.ts",
+      "ui/apps/chat/tests/unit/model-props-retry.test.ts",
+      "ui/apps/chat/tests/unit/notify.test.ts",
+      "ui/apps/chat/tests/unit/permission-gates.test.ts",
+      "ui/apps/chat/tests/unit/plan.test.ts",
+      "ui/apps/chat/tests/unit/reasoning-turns.test.ts",
+      "ui/apps/chat/tests/unit/side-sections-store.test.ts",
+      "ui/apps/chat/tests/unit/side-sections.test.ts",
+      "ui/apps/chat/tests/unit/split-screen-geometry.test.ts",
+      "ui/apps/chat/tests/unit/tool-call-pairs.test.ts",
+      "ui/apps/chat/tests/unit/tool-context-budget.test.ts",
+      "ui/apps/chat/tests/unit/tool-name-suggest.test.ts",
+      "ui/apps/chat/tests/unit/tool-profiles.test.ts",
+      "ui/apps/chat/tests/unit/undo-target.test.ts",
+      "ui/apps/chat/tests/unit/work-panel.test.ts",
+      "ui/apps/chat/tsconfig.json",
+      "ui/apps/chat/vite.config.ts"
+    ],
+    "permission-modes": [
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionPermissionMode.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardQuestion.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageAgentTrace.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/index.ts",
+      "ui/apps/chat/src/lib/constants/agentic.constants.ts",
+      "ui/apps/chat/src/lib/stores/agentic/gates.svelte.ts",
+      "ui/apps/chat/src/lib/stores/index.ts",
+      "ui/apps/chat/src/lib/stores/init.ts",
+      "ui/apps/chat/src/lib/stores/permission-mode.svelte.ts",
+      "ui/apps/chat/src/lib/types/agentic.d.ts"
+    ],
+    "side-sections": [
+      "ui/apps/chat/src/lib/components/app/chat/ChatGutters/ChatGutters.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterMedia.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterReasoning.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterWork.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatGutters/SideSectionCard.svelte"
+    ],
+    "tabs-sidebar": [
+      "ui/apps/chat/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte",
+      "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte",
+      "ui/apps/chat/src/lib/stores/tabs.svelte.ts"
+    ],
+    "settings": [
+      "ui/apps/chat/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte"
+    ],
+    "incognito": [
+      "ui/apps/chat/src/lib/services/database.service.ts",
+      "ui/apps/chat/src/lib/services/incognito-memory.ts",
+      "ui/apps/chat/src/lib/stores/incognito-chat.svelte.ts",
+      "ui/apps/chat/tests/unit/incognito-memory.test.ts"
+    ],
+    "mcp-transport": [
+      "ui/apps/chat/src/lib/services/mcp.service.ts",
+      "ui/apps/chat/src/lib/stores/mcp/index.svelte.ts",
+      "ui/apps/chat/src/lib/types/mcp.d.ts"
+    ],
+    "tool-budget": [
+      "ui/apps/chat/src/lib/stores/tools.svelte.ts"
+    ],
+    "panel-command-runtime": [
+      "ui/apps/chat/src/lib/utils/panel-command-runtime.ts"
+    ],
+    "panel-sections": [
+      "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationGroupSection.svelte",
+      "ui/apps/chat/src/routes/(chat)/+layout.svelte",
+      "ui/apps/chat/src/routes/evren/+page.svelte",
+      "ui/apps/chat/src/routes/nim/+page.svelte",
+      "ui/apps/chat/src/routes/opencode/+page.svelte",
+      "ui/apps/chat/src/routes/openrouter/+page.svelte",
+      "ui/apps/chat/src/routes/panel/data/+page.svelte",
+      "ui/apps/chat/src/routes/panel/integrations/+page.svelte",
+      "ui/apps/chat/src/routes/panel/other-models/+page.svelte",
+      "ui/apps/chat/src/routes/panel/other-models/[provider]/+page.svelte",
+      "ui/apps/chat/src/routes/panel/providers/+page.svelte",
+      "ui/apps/chat/src/routes/rag-collections/+page.svelte",
+      "ui/apps/chat/src/routes/rag/+page.svelte",
+      "ui/apps/chat/src/routes/zai/+page.svelte"
+    ]
+  },
+  "files": [
+    {
+      "module": "client-tools",
+      "target": "skills/diagram-creator/SKILL.md",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "5604d0d9267954cb47d604bac2dc7ae511d5ffb568664cb82dd266bfe0e08fdc"
+    },
+    {
+      "module": "client-tools",
+      "target": "skills/unity-mcp-efficient/SKILL.md",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "8c28425812f1b7488fca4f762bf0be3fc7a8f200ee4dfa65230b857654a2da9f"
+    },
+    {
+      "module": "server-model-hooks",
+      "target": "tools/server/server-models-sched.cpp",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "b786ea0917ec1d9578c273b6f3930cf9ba90865be7878c18d6337d2f1cfdd54a",
+      "result_sha256": "0c05075732648dbb2cfd4ae33b0b7bf8b5226c008a21febc98940da4210a3a27"
+    },
+    {
+      "module": "server-model-hooks",
+      "target": "tools/server/server-models.cpp",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "b031c76b9b899bc532f2896011694bbf8b1a48950fbc0bcf1be4ac37f999036e",
+      "result_sha256": "ce5321f575235a4716e87e6959111b73ba5519d2efae9136b93884ae8f33beaa"
+    },
+    {
+      "module": "server-model-hooks",
+      "target": "tools/server/server-models.h",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "35bac534386e87896eb574f1d1c89a749a78f9be4109bcb697ab68f5f0985cea",
+      "result_sha256": "3b069d26a43f3d4c3980f872062fb830ff3072c64fff34811b5799419a17d788"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/app.css",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "ae37118fa3d3f26752006dc1c894d3042cd96f4639d2cc4f8d24ed4ee3e12aca",
+      "result_sha256": "4c2e9cadbd4cd30060646fec0c3003fb19630d1d0c2de00517122f37b39bb484"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatForm.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "d9185ef1a262a65dca2cd77278e83a32df0c33e077d23aae3b57b0cd1d9eca63",
+      "result_sha256": "d73b1ab3dd14374d7001081e5dd62fc90d3e9a6f1d8f23a90cbcb16dffd28e2e"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionPermissionMode.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "d5c69b7e1b9c46affd330ce80d4229cd65a39a2fd8be965699f8b3a116fb0b77"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "a03690c02e30ed00794fa3f3ee8a918541093388569c233f3cc8fde9787b1560",
+      "result_sha256": "743530ea26f6df9c65a3f3b29fb253a4963871aa251335c76d8e29696f049a1b"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormChatDevice.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "bf9c56f2c86eea9ab9c63bc8ef2d4e8ea61c895541def13ff1d7056f2775cbbf"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "e21f736eb7488fd88d2859938e8196558d2601a2469869e8dd1ad2302c41e4ba",
+      "result_sha256": "7c687194ed5b3438c7ad51f21442aa07f838f07f5d79325efb92fb4d3a4475ef"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectoryBrowser.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "0d60eef37fcd41d0b1b194fc43b086725a3b7e7fd710fccc5b78d1c3cba3a1c5"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormPickers/ChatFormPickerCommand.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "019303ad0ab8129af89b6d324269a3aaaebf84c90d82c88b4b10f8650a2ec17c",
+      "result_sha256": "4cedfeb7439bf12b381e6f24729af83787fedc16cd41493edfd8d1b3db507b64"
+    },
+    {
+      "module": "side-sections",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatGutters/ChatGutters.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "37c4be8e788bbbfdc1061f47485ced2287f93697a820f34af2b4d9016752a945"
+    },
+    {
+      "module": "side-sections",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterMedia.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "54c2a2414abac50dbc03debf6cc97473adebf4cdd3afb53c19aba801a81cdb0d"
+    },
+    {
+      "module": "side-sections",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterReasoning.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "f606ecf0e769c3703cf0d0fe5c32ceea3767b037ecb22f39b2dffa5f97829c20"
+    },
+    {
+      "module": "side-sections",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterWork.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "a84587bec69fabfc9ccbf6f0473494df5d0b42af841ac4e0063af33b1e37e068"
+    },
+    {
+      "module": "side-sections",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatGutters/SideSectionCard.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "a870ce3215a6e2a3c742f9137e3f46707f347cbe51bbe1e03a6592f7a44c9ae3"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallBlock.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "d4f7c01799e611c4c3d03112d6e6501ffc820656512eafe4dc3563775c2baeeb",
+      "result_sha256": "10a86e63266aa5d928fe14a8cb85b4a1833674b754e0a2527ba921137f79e7bc"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallLine.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "428246660dec76ff6a7c9bd62925c408dc93df138e2034c705ed131999e8ab83"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "da9628f4b765cba1a8a5120980b06e33731a32e493455111fb0a91332bd885e3",
+      "result_sha256": "1e142161afb7d173212f5ff312c1beaef553ffbf1675e492c5aec4809e525ba5"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardQuestion.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "bf04305877164118c31f084767e4d095214d99a1eaf480352efe3384f7cc2cf0"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageAgentTrace.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "72947dbf1b91b4dee4b5bade054bd30ce7e939132cd6a442efd04fe56954b126",
+      "result_sha256": "3948e6e31e2449ea3fe1ea3d8edbe9057b868be7456eb291831825233bf5d983"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "e2976be2c3c5c04d72514663c3dff7c22b1d385d4e91e515bdec09af0774c291",
+      "result_sha256": "609b2967839321a678278f2b0c24389527434d199c9f970fed6909afa12d08c5"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/LazyChatMessage.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "67087201c574f9407e1d19702a0d9df733703e522cbd7eb6551be88361884b4a",
+      "result_sha256": "32dd5d4496599199b53f8466bb1eb112fae56310982d083e365d6cc10a8fa439"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "08d644ef17e090f57fedd64f2296553221bc40ce375f6aa3f004fd814485b771",
+      "result_sha256": "b04ba5894e472b295807a5556147fc568501567657d97e886d7bd6d8e1068fb7"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreen.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "14744577097ecdafb0ea14e497e008a7e71918ccf384fca4d539dcf57defe6b8",
+      "result_sha256": "de97c252a45f7610ee279c6fb9a53b04b0091dd0b074e0355a5e91d18cb2ceeb"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenPlan.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "ce9f5ad740c1ed6d1c15f674b3e469002ff6c7e87b2fecaafca66b4db0b2470c"
+    },
+    {
+      "module": "tabs-sidebar",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "731beddc67405569066ebd9e3402ca1ec7c4628273a8faa00fb792c696d5fcbc",
+      "result_sha256": "81fc549391541f822af4671969cf3039b2108278be111a6c34a7a93108ccf9c2"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/TypedText.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "3fa81c38e06edbaee423a7aa7d6666ff8545798d48fe0f76079fa6d8d85c1795"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/components/app/chat/index.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "f4a5cab39fe06ccfe82b82f68248cdbb19b5b479cf055c19e05000823e597663",
+      "result_sha256": "253649e83336f4c21548092f8bbcb083e1779de719bc332711707d284debb972"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/models/ModelsManager/utils.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "20a08ccc93806a53cd13daa87a726ee9b033a92417c84393fe4bca38eb8aec08",
+      "result_sha256": "4b90d6269b3044801c37bc023e848d4107f8dbc6ffd061d829d4922a04757bd2"
+    },
+    {
+      "module": "tabs-sidebar",
+      "target": "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "dda7d7f43a558d656fdab2ab237f795806961effdc920a607df16a1a52e56bce",
+      "result_sha256": "cb9be532d66630d4c82722e8897156a61ed336ad6038774ba3dcf7a2ac1cc7dc"
+    },
+    {
+      "module": "settings",
+      "target": "ui/apps/chat/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "6ea7f529d7f66c0c46cd6764d4294c7071ca393c79991411cd7317f95c348d8d",
+      "result_sha256": "a9fd183916419219f806fb6bb52743071531bc1e87282cbe68a37600b12be32e"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/constants/agentic.constants.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "ba92e532889bb7e25c12795d5abecbd467ea41950ec76d5cc5430cff06f5501d",
+      "result_sha256": "fa04829f1a17ed25cbdc9d2d4645afc14988c6813b1dddab0a0d902df9fe585b"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/enums/chat.enums.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "0a63203ef8da1b365a38efc1698e71666ae546ad6e0469e6015a135e5f1e8b4d",
+      "result_sha256": "cdd79bda3e1b471abc1048c7a751293a16c76b208f210f4ebee27415c22472da"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/hooks/use-chat-form-pickers.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "801ae72451cb202e6dffa12d8f1327adbcd62f77433cb8e3151c6983687ff7e8",
+      "result_sha256": "c52f8788ca74e838111bfa1c0c3f8eeb7eb6b5da117ad3b859cb9382a1d7a270"
+    },
+    {
+      "module": "client-tools",
+      "target": "ui/apps/chat/src/lib/services/chat.service.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "9d2f5f5a961094ae3e789f6a6f600fcbfea4a31432a4c635f929aebf8d9cd73a",
+      "result_sha256": "5afbd7c162068c785873d54a9e8b3d807785a1d39d51ba7f0799e5065c7351f3"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/services/client-tools.service.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "90d8b241f92f8d744ae6b08f135eb10e2b045d80257cb13909d2ca6f6a013b9b"
+    },
+    {
+      "module": "incognito",
+      "target": "ui/apps/chat/src/lib/services/database.service.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "0a81d7c4cbb432a46894cace80f0cfdb56e009d446739be81237c49082bb04fe",
+      "result_sha256": "4fa44769f768d659de6bf615438b1e2ca745fcce626e546ce3de6356494df226"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/services/host-tools.service.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "5d6f8f884561301a1d7cbdba20f3965ab99f56d1e59cf307b4e97bf363baf2c4"
+    },
+    {
+      "module": "incognito",
+      "target": "ui/apps/chat/src/lib/services/incognito-memory.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "a6689201da0903ed93912fb00b1e2c257608a6a6f572741b8f1b31daa60999c6"
+    },
+    {
+      "module": "mcp-transport",
+      "target": "ui/apps/chat/src/lib/services/mcp.service.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "42f57b45667dc403de8215ab7aaca6ab84e56f94b628e3a9684033d81721199a",
+      "result_sha256": "433415cabb7896c579b4f274e5719fd7c8ed0b54978f16f282a50f326bdee6d7"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/services/memory.service.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "e96516440d2f7615167708249360f9d7b0c9387e54e78e9c591e83a8e00fe7f7"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/services/migration.service.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "0eeb4d468a85eff69ec78ec58f5c169568c3095e5241b92cff0b1233488ee903",
+      "result_sha256": "5bdf12241216093d6b322999ef12df70aaf7d6200ce6c5d45650a29e1a161575"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/services/skills.service.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "0b9fa426f31d1c4c155284009ef6766f784ebef5af1f50b9920ea66b7b721aa2"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/stores/agentic/gates.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "0ba47227d87562eaa322f993fefad46d2197323b360f1912900015171bfbed8e",
+      "result_sha256": "3044ed297bf08d9d77640cf8fcfe0f0f5826c41ff9e6264e6b5a61b80560d7b4"
+    },
+    {
+      "module": "client-tools",
+      "target": "ui/apps/chat/src/lib/stores/agentic/index.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "e3c48b056014c84ffe956b1da2426b3443f651d282f0bacaec62841dd0f84cfa",
+      "result_sha256": "d57948b878f275407da77ff7ec4770c0515928d87e6397ca53531c87646e4e9d"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/chat/index.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "444e12de009a9dd0d293606abfa979e91458615eacd4258b515409e401a2429e",
+      "result_sha256": "5b8b1ac288036ac791b04450d3c00bb00a78c3a447db2fc7e72529d383fdd85c"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/conversations/index.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "726eb3f225cdf45c2ff378058235051793f3de87124a1b02af7465db02cb66d8",
+      "result_sha256": "5acc831c9b16202b2ebe3943af70cd41029c6d7b215320d9b3944f2988f5a8dd"
+    },
+    {
+      "module": "incognito",
+      "target": "ui/apps/chat/src/lib/stores/incognito-chat.svelte.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "1def822b6377d602a688efa6f2beac0dc45e14921a239f92dfcf7c068dd7110e"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/stores/index.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "f30333e23499afe563ce5320faa36a7a7d57e1fd2153217f8f624b9a3cb44843",
+      "result_sha256": "258c6b3da22f63573f5b46ea3f021652c669076525b1062665bf3c1d336a9730"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/stores/init.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "69543b95a6f59b45444bbf48ae476b7e2ba7c04ca4be716490bfd4590573e875",
+      "result_sha256": "282c13b3180674ca7bbbe92f77d9532e850bcf9e6960df51d71b8e91a3a48662"
+    },
+    {
+      "module": "mcp-transport",
+      "target": "ui/apps/chat/src/lib/stores/mcp/index.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "652e225aeb9c34b7018876f70da13266b51b6a64367b0e8e4a24a4c05130efeb",
+      "result_sha256": "cf578769100f10d56a29e04dc93ac73b6d4a00d0e0c8016aa17f54330a3d3bde"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/models-discover/index.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "9996af9e02de12adc83fdc577d40093dd268bf132e78d5df4fc44dddf1aa529b",
+      "result_sha256": "4c25f7e0e0fe3a5d90a99110dab3b0807bfd7e295a22f831a8a46055ab501ada"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/models/index.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "9993a73c029acc58553c19f381fcd0d15551330046ae2e8eb12f777a7d071e6a",
+      "result_sha256": "f93281f467e12f17f103276cb5e7118bce0aceecca9011a3393d4e5ac509ed60"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/models/panel-info.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "02c3552f6b69b508c20d9a70a3f494c44cc9b89eab7e2c8dc67bb392cb5fae06"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/models/props.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "d0248ffef8d90788fbd38b50ab20522ff9311c3fa4bf865a9d41310774af69e2",
+      "result_sha256": "ac8b47f5bae1205f517c4ff9a5c04f6242f46ca5ac43c64edfee1db66ac1ee8d"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/stores/permission-mode.svelte.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "d67a105fdb6072d82cba30ea74d4d095e889d9466d9040f70dee764f48851b74"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/reasoning-panel.svelte.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "0897087502e813a6d8cc1cf840208e2c268ec8ede9b05a4c0da277e441d2aa0c"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/relay-retry.svelte.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "8ab0f1bac6573834ef2f0ad157e02a88e6b126b27b7e9e2eda9b66ed301c59f7"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/side-sections.svelte.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "7a2d5630bc4a27b2fa81345221f2858973ad846dc55717496a5290bd89bfab2e"
+    },
+    {
+      "module": "tabs-sidebar",
+      "target": "ui/apps/chat/src/lib/stores/tabs.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "52e976ea483115c25e139996494f3e7f3dcc345b1c5ebab0be12400bccd2a4f5",
+      "result_sha256": "28ae67a8580374595a46553a47bff5235a696b3e3f5cb9b1e0aca6828cad35d7"
+    },
+    {
+      "module": "tool-budget",
+      "target": "ui/apps/chat/src/lib/stores/tools.svelte.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "006db1c69fda4616ee27efa38f90fbc59b460107c0e56d91046749f4173b57e5",
+      "result_sha256": "6af0c564cd68301a6046bfbde62d27ef4e286330468f1dd3872bf17e13f550f7"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/stores/work-panel.svelte.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "8194e577ce82a0de1be1731154333b7c0eb892673ebe9c418fa3a08eeeca6661"
+    },
+    {
+      "module": "permission-modes",
+      "target": "ui/apps/chat/src/lib/types/agentic.d.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "89d403dcb5c2abcef1d8e5fd6a1fab80d00349b37d7f9d980bb13a4ffc9335cf",
+      "result_sha256": "21247f068378e46e60b05955f7c16a8732dbf7bb9847686f1221ee290247058d"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/types/chat.d.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "2bd2b997f9b0e3f1c9afde3c706d62f5f43371160cbcbef9e73b1344d7312b60",
+      "result_sha256": "1736b3a28a68001ca65cf77ad34175dc3d31d23949f7d05cdd2c6b95cf417fe7"
+    },
+    {
+      "module": "mcp-transport",
+      "target": "ui/apps/chat/src/lib/types/mcp.d.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "6242b8f5eb93ba71312b8108dfe651f4278683e41f3872133f45c3e5498ff75a",
+      "result_sha256": "722f769f4032e41f412b5a4f17d06e188e1cfd5833328f9f29c3784374e7af81"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/types/models.d.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "87538240bca0c62d08ed167c552a88af036e0c79534e6b2c8e517e962598b04f",
+      "result_sha256": "35b11c94827ab40ae61cce7d58dfbdbb132cfbfc0b1a887c04cf8f9e2fe0ed0a"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/agentic.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "9ec85778794a4a73a6d49c5883becfb141c8828fe025d154fcd3f72980d02715",
+      "result_sha256": "ce4ecbcd98388761dc09636cb0fb28b9c0fe7cbaf213df3540e48eb1dacab939"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/chat-commands.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "516da7400902d625b829fa9bfe48b7c1019d55c92842a8fa72f9456f9ff21b48",
+      "result_sha256": "481b43950d630832cfb8ebfc7f0dd4ba6890df6f9e78122907b5ac5646144d2a"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/chat-delete.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "ecd1c0a7caf9d1c7b87582d5000d5958e1060605dccbd09da71ef31c2718eabb"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/chat-media.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "dc3d417c455a9562bed9eda46a8e53979ccbb19d75a3d98e3e111afa21e56e03"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/chat-work.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "d442a9531e27cbd53898b05323f3993994a1a202f06f0cc734ed5aff27a8d35b"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/client-tools.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "e153a0078f7e54f9d3e38419bc19853e593f83a031aa1b37438e5ed27e90863b"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/host-tools.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "9e31a7e39913176c7762384039a3eb62a7c183860a6483fc74ac57c2e556283a"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/loop-phase.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "b276fba664fd5d34c15bbfc97509a24daac42b0759640127921fad25ab20b609"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/mcp-fetch.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "d72845c11056b99d8d30d6c5a60b14b47c359eb71c7be34680419fb0c2929560"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/memory-context.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "eaa6244414a7e71dbb039ea057b3cac0c6eb9dbf03c9edcb371a7f20ae72d8f8"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/notify.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "8381db6196bc15e69164fe5b79ac60aed1263628380507a78aee192f1052f6d5"
+    },
+    {
+      "module": "panel-command-runtime",
+      "target": "ui/apps/chat/src/lib/utils/panel-command-runtime.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "6b91d408be973ebda03e511cce01749644694395ebc184e086a55c6193b774c4"
+    },
+    {
+      "module": "client-tools",
+      "target": "ui/apps/chat/src/lib/utils/plan.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "483653dc7e1cdd16c8463228bbf20d63295f2cc515aed6b8626c68040f4e3eb0"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/reasoning-turns.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "63927a5342b1d543e237bf1ebf571a324bf5c933343c977ac5f0eaa250cf4720"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/side-sections.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "1d3907dfd414d5528a60ae04c5c59deb16014486bd18739f2b61b53ff2ad9707"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/skills-context.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "db3dc6948eba462d784af2c4c4f0a6c4cce7c6aeb6de2499674ec7a66bbe1fb1"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/tool-call-pairs.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "93407fa60848a71df1935d6cadd8e5ea120dc5b0ed7784bcc165be60e6d64bec"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/tool-context-budget.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "66dce8b17a718216383fd630e44e1d8844429425e69ee411774e674d9b83e270"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/utils/tool-name-suggest.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "a6e3c8a4ffa1e7207181c9917d3821b867110104dd24534a68269fbb7f44224d"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/(chat)/+layout.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "19844b6a5010e4e83b3868f5ee25281ba81ff2693c81ec7b007955805e93504b",
+      "result_sha256": "655936f91cc1f27eaa7b08a5e3e4fd2b4fad07253ff11743cb13fdb729dc757d"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/routes/+layout.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "22a6139060bc26b7e9d04264cb2f452d66a8368dd191d5e09fe9bc7d6f639cdf",
+      "result_sha256": "fcbd210beba842fe3e14b1a9f053582a8dc8d0494fa9841859d14cd40710b1c4"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/evren/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "dc25382a14e313ccdb5a1bc42f622b7cf3ccdda11c5b6a740652d34f76df72ff"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/nim/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "784d3da204ec2f22bddac00686c859f6f8a775ef5dc97f92941fbf339533abea"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/opencode/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "21e0337cc284d6a64fda4518721ac4f242395ecd68494df37759a458ef5124f4"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/openrouter/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "f31095171701a61896f4532b5462b53b3d2e8bceb53d4941589c988c7862dd30"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/panel/data/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "4fb9c4245801fa759a16928257b6ba654d4a7e236dca22487eac2bdcda4609af"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/panel/integrations/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "3eae8f7f5b36ead5866536cf7d32b728a2ee2d015260de3b49af1951a91b0ebf"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/panel/other-models/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "4e4f2784ff7f0ce94cb6af0b4ed878ce33c922763d29d7d99bf72494df527419"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/panel/other-models/[provider]/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "b5dc9b8e2ebdebe657809d6fd90afbf0092346490508a97a3e3df8e749f2d5d8"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/panel/providers/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "42f8bafcffba0db626911da5dd09cc14d3907d2d5d534479fdbf56873380629e"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/rag-collections/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "1041ef5701eceae5dcda4a65fecd16350178796025c2e26a66958f444ca2da8e"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/rag/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "09d3834343595074f7df3a70b99c6e979da6bc15e38ec8b3c2aab2311decb289"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/routes/zai/+page.svelte",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "30575add5c7c234311fc9787b23442dd1747aae354980d1ac7f3ee642f0edc53"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/virtual-mcp-panel.d.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "bfd8cfe4c6efc8d4ebc30290666bb7297e3f940925dfc08b67808845df10c3b6"
+    },
+    {
+      "module": "client-tools",
+      "target": "ui/apps/chat/tests/unit/agentic-client-tools.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "df799b1e851dfefcc9876c29f62f2538699636fad7545c1f95fbac3bd75bface"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/agentic-phase.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "02b031b8cfc3ddaf562b90bc2daa7019d675c8f829ae3d82577d5e5116181b39"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/backup-timeout.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "bfb67d316ea43359a93a99913c65d596f03a88387e47724a7c143b6a17764d88"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/chat-delete.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "ba92b46af4b3a56aeb711a1801adba5632b4f3738ff5b6d6fb51ad6b955232df"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/chat-media.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "86142c00d8b3d82abef25ec9fd0fddb4e60e2206ba8a2e65f4323a1c0da0c695"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/chat-work.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "7fa21f8571932eab7a9ab8405a626c6972c6abcc7ea2c2482b20b535594a1ba9"
+    },
+    {
+      "module": "client-tools",
+      "target": "ui/apps/chat/tests/unit/client-tools.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "dfae8cc8547503ac2636c6fd09d722ad2d6cdcaca5c821f2269b155fed26ef81"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/host-tools.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "f99a593a4e009183c20b661ad5eacd2612dd3d7754cc8597fa99edb6319b2e00"
+    },
+    {
+      "module": "incognito",
+      "target": "ui/apps/chat/tests/unit/incognito-memory.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "cb3d6050486565639fa5e79793b90b6d6495a75a092fb9026281fecf66b39ded"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/loop-phase.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "03794ba675d192e3eb9baa6c935fdbd9ee7bc29a8ec29b83cd317002d8d25999"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/mcp-fetch.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "69edda9d4441ad57518b2f9232e9394cf2df753088269d3e8a40d050db2c632d"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/memory-context.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "63ab0cf91a2d4112a2ac665e6feea1f80e75b68c7f02d202a5da983cd2dbe497"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/message-deletion.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "ba5ac7595049a32f03f766218633f4d84988e71aca458cfdb5eecaf067426103"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/model-auto-pick-remote.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "46f7d6e56b9acdbcc1bd4008a319b6baf1dd8f3371b01236559b27f3bc6ab915"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/model-props-retry.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "c9f257e683bb68ed0a3fc731fee21e757179911efacc901215d3504debc31d6e"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/notify.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "6b657cd82f1379c3659e2d57d27f109af3d15ef8292f71eaa734d567bb0d4f78"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/permission-gates.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "0301a62908892a4779fadafec9356f6a969059a12218105fe956d2c4d115b7eb"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/plan.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "cfc28529ec301827565f841e38b2be9aef4f7a2521baef8b5694a1e028629222"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/reasoning-turns.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "3d58f856428a0c55b0a083881c99826a2cd023d4c08b03a009b2232d030c6ad5"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/side-sections-store.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "75f0c1bfadbcc276f1b27fd07ef99a922e80355574892d5fbc50d2dca5dd8d64"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/side-sections.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "202d0813cc40536ff726a8dfe5e0a86a2d53ad3b6e834911e1d44b07d6108fd9"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/split-screen-geometry.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "0ee703eb0ba0e2853e80db8df599f20bdf6f2a887e09f8703efe3cf301ccca4c"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/tool-call-pairs.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "ac059f1c554d587325fb24bacb6c3ac14cfb216dd8273df0d2fbe57cb9eb4805"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/tool-context-budget.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "d3327b3bd52fe28a2dd70915cf7e88bc9c7a9bc88400480807fcaba0f03e262d"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/tool-name-suggest.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "d130fab0ee27e449c3d85145b929900e238e4af853223a395bdb9e8b58f19e39"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/tool-profiles.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "c889f6d39607d9dc983419a7aed2815594cee4304fdac8723744aeb1c2bbdeab"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/undo-target.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "4b89124d0531d7df5852a559869667466b4459a75ae231f0a4b23d1c1f0f53ef"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tests/unit/work-panel.test.ts",
+      "mode": "add",
+      "text": true,
+      "base_sha256": null,
+      "result_sha256": "4cd6e08aff9636cf38e09ae966022ea1ec597049f79e5c80fc574d95dcbaad3b"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/tsconfig.json",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "f3257712be01eb51799676c85ee875d1961559af35c96fd8e65777a4c7a91aad",
+      "result_sha256": "c7ee27288b639633d4e6cef4295aec1291d11ceb695cbedccdc10a8d2356e9ab"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/vite.config.ts",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "1da053b82ad231d66b3e062512d7e1fc36ff02b44881fb3798cf40e0cd1d3349",
+      "result_sha256": "9cda43a589452eb3637136244a8b48c93ba306776ae4481b725461a7d05943ce"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDropdown.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "623e8f166a89349cc99d93f065c9572ffc91bbbf20fe9e06b919b46af2619ac0",
+      "result_sha256": "06a0fe531e2a0f8a2650f6c3c2f982666fb164b38724a3e3fb63d653006efc45"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDrawer.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "44f6b0165cad540a28ee4c56604ebd9c3448e81171f63a8d0d7861df186283d3",
+      "result_sha256": "59ac7e87c017b9fcd0c318feeba020fcc052c1bc21b2c40e1c8f5edc3cbb3d57"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsRow.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "80798e6b9343e0f1e59b05c94c8777488bf9241476f451dd991f2e98c03fadf6",
+      "result_sha256": "73005f331e3a647a905b26b6404dee2a39ba395a3b487797fa4a75595bcc3767"
+    },
+    {
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationGroupSection.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "cddc17b8a6ed9ee4d903833193e8f047ba8c3ef3c9570edbcaf528bd2f07c649",
+      "result_sha256": "3b73c1f2c9b554ef1e75678ae6fcaf9a432d7e44e74f68198d52d20122b6bd03"
+    }
+  ],
+  "removed": [
+    "panel/frontend/HfPage.svelte",
+    "panel/frontend/hf-hint.ts",
+    "ui/apps/chat/src/routes/hf/+page.svelte",
+    "panel/frontend/projects/ProjectsPanel.svelte",
+    "ui/apps/chat/src/routes/local/+page.svelte",
+    "ui/apps/chat/src/routes/panel/models/+page.svelte",
+    "panel/frontend/ModelsPage.svelte",
+    "panel/frontend/LocalModelsPage.svelte"
+  ]
+}

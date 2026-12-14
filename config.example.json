@@ -1,0 +1,19 @@
+{
+  "panel_host": "127.0.0.1",
+  "panel_port": 9010,
+  "llama_server_url": "http://127.0.0.1:8080",
+  "mcp_bridge_url": "http://127.0.0.1:9000",
+  "sd_server_url": "http://127.0.0.1:1234",
+  "allow_origins": [
+    "http://127.0.0.1:8080",
+    "http://localhost:8080"
+  ],
+  "secrets_dir": "",
+  "state_dir": "",
+  "rag_core_path": "",
+  "serve_host": "",
+  "serve_pins_dir": "",
+  "serve_llama_url": "",
+  "sd_unit": "",
+  "journal_unit": ""
+}

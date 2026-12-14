@@ -1,0 +1,23 @@
+pkgbase = llama-cpp-integrations-git
+	pkgdesc = llama.cpp server with an integrations panel: providers, projects, skills, notifications
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/MmuradC/llama-cpp-integrations
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = cmake
+	depends = python
+	depends = gcc-libs
+	depends = glibc
+	depends = openssl
+	provides = llama-cpp-integrations
+	conflicts = llama-cpp-integrations
+	options = !debug
+	source = integrations::git+https://github.com/MmuradC/llama-cpp-integrations.git
+	source = llama.cpp::git+https://github.com/ggml-org/llama.cpp.git#commit=d854d98bae598388ecea1ed84396587e5edc326d
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = llama-cpp-integrations-git

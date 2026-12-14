@@ -1,0 +1,101 @@
+# Maintainer: Muhammed Murad Chamaa <https://github.com/MmuradC>
+#
+# llama.cpp at the commit this package is pinned to, with the integrations
+# panel applied. Everything lives under /opt, so it can sit next to the
+# official llama.cpp packages.
+#
+# GPU builds: pass extra CMake flags and install the matching toolkit, e.g.
+#   LLAMA_CMAKE_FLAGS="-DGGML_CUDA=ON" makepkg -si
+#   LLAMA_CMAKE_FLAGS="-DGGML_VULKAN=ON" makepkg -si
+
+pkgname=llama-cpp-integrations-git
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="llama.cpp server with an integrations panel: providers, projects, skills, notifications"
+arch=('x86_64' 'aarch64')
+url="https://github.com/MmuradC/llama-cpp-integrations"
+license=('MIT')
+options=('!debug')
+depends=('python' 'gcc-libs' 'glibc' 'openssl')
+makedepends=('git' 'cmake')
+provides=('llama-cpp-integrations')
+conflicts=('llama-cpp-integrations')
+_llama_commit=d854d98bae598388ecea1ed84396587e5edc326d
+source=("integrations::git+$url.git"
+        "llama.cpp::git+https://github.com/ggml-org/llama.cpp.git#commit=$_llama_commit")
+sha256sums=('SKIP' 'SKIP')
+
+pkgver() {
+  cd integrations
+  local version
+  version=$(sed -n 's/^package_version=//p' VERSION)
+  printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  # start from the pinned tree even when src/ is reused
+  git -C llama.cpp checkout -q --force "$_llama_commit"
+  git -C llama.cpp clean -qfdx
+  python integrations/install.py "$srcdir/llama.cpp"
+}
+
+build() {
+  # shellcheck disable=SC2086
+  cmake -S llama.cpp -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DGGML_NATIVE=OFF \
+    -DLLAMA_BUILD_TESTS=OFF \
+    -DLLAMA_BUILD_UI=ON \
+    -DLLAMA_USE_PREBUILT_UI=OFF \
+    ${LLAMA_CMAKE_FLAGS:-}
+  cmake --build build --target llama-server
+
+  # The backend runs on the exact versions it was tested with. Arch ships newer
+  # major versions of some of them, so they are vendored (downloaded from PyPI).
+  python -m venv pipenv
+  pipenv/bin/pip install --no-compile --target vendor \
+    -r llama.cpp/panel/backend/requirements.txt
+}
+
+package() {
+  local dest="$pkgdir/opt/llama-cpp-integrations"
+
+  install -Dm755 build/bin/llama-server "$dest/bin/llama-server"
+
+  install -d "$dest/panel"
+  cp -r llama.cpp/panel/. "$dest/panel/"
+  rm -rf "$dest/panel/tests" "$dest/panel/deploy.sh" "$dest/panel/.install-backup" "$dest/panel/.install-state.json"
+  cp -r llama.cpp/skills "$dest/skills"
+  cp -r vendor "$dest/vendor"
+  find "$dest" -name __pycache__ -type d -prune -exec rm -rf {} +
+
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/llama-integrations-server" <<'EOS'
+#!/bin/sh
+export LLAMA_ARG_PORT="${LLAMA_ARG_PORT:-${LLAMA_UI_PORT:-8080}}"
+exec /opt/llama-cpp-integrations/bin/llama-server "$@"
+EOS
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/llama-integrations-panel" <<'EOS'
+#!/bin/sh
+export PYTHONPATH="/opt/llama-cpp-integrations/vendor${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONDONTWRITEBYTECODE=1
+export LLAMA_UI_PORT="${LLAMA_UI_PORT:-8080}"
+exec /usr/bin/python /opt/llama-cpp-integrations/panel/backend/server.py "$@"
+EOS
+  install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/llama-integrations-panel.service" <<'EOS'
+[Unit]
+Description=llama.cpp integrations panel backend
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/llama-integrations-panel
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+EOS
+
+  install -Dm644 integrations/LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 integrations/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  cp -r integrations/docs integrations/CHANGELOG.md "$pkgdir/usr/share/doc/$pkgname/"
+}

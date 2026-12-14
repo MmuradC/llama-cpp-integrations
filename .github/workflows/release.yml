@@ -1,0 +1,177 @@
+# Builds the downloadable releases.
+#
+#   git tag v0.1.0 && git push origin v0.1.0   -> builds, then attaches the archives to
+#                                                 the release of that tag, or creates
+#                                                 a DRAFT release when there is none
+#   "Run workflow" in the Actions tab          -> builds only (artifacts, no release)
+#
+# The builds are CPU builds (Metal on macOS). GPU users build from source.
+
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: linux-x86_64, binary: bin/llama-server }
+          - { os: macos-15, target: macos-arm64, binary: bin/llama-server }
+          - { os: windows-2022, target: windows-x86_64, binary: bin/Release/llama-server.exe }
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Version
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n 's/^package_version=//p' VERSION | tr -d '\r')
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match VERSION $VERSION"; exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Clone the pinned llama.cpp base
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=$(sed -n 's/^base_commit=//p' VERSION | tr -d '\r')
+          git init -q llama.cpp
+          git -C llama.cpp config core.autocrlf false
+          git -C llama.cpp remote add origin https://github.com/ggml-org/llama.cpp
+          git -C llama.cpp fetch -q --depth 1 origin "$BASE"
+          git -C llama.cpp checkout -q --detach FETCH_HEAD
+
+      - name: Install the panel
+        run: python install.py llama.cpp
+
+      - name: Build llama-server
+        shell: bash
+        run: |
+          cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DLLAMA_BUILD_TESTS=OFF \
+            -DLLAMA_BUILD_UI=ON -DLLAMA_USE_PREBUILT_UI=OFF \
+            -DLLAMA_BUILD_BORINGSSL=ON
+          cmake --build build --config Release --target llama-server --parallel 4
+
+      - name: Package
+        shell: bash
+        run: |
+          python ci/package_release.py --tree llama.cpp --binary "build/${{ matrix.binary }}" \
+            --version "$VERSION" --target "${{ matrix.target }}" --out dist
+
+      - name: Smoke test the packaged files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir smoke && cd smoke
+          python -c "import glob,shutil; shutil.unpack_archive(glob.glob('../dist/*')[0])"
+          cd llama-cpp-integrations-*
+          chmod +x bin/* 2>/dev/null || true
+          bin/llama-server --version
+          python -m venv .venv
+          PY=.venv/bin/python; [ -x "$PY" ] || PY=.venv/Scripts/python.exe
+          "$PY" -m pip install -q -r panel/backend/requirements.txt
+          PANEL_PORT=9777 PANEL_CONFIG_DIR="$RUNNER_TEMP/panel-config" \
+            "$PY" -u -X faulthandler panel/backend/server.py > panel.log 2>&1 &
+          SERVER=$!
+          # a first start can take minutes on a cold runner; say what happened
+          for i in $(seq 1 90); do
+            if curl -sf -m 5 http://127.0.0.1:9777/api/health >/dev/null; then
+              echo "panel answered after about $((i * 2)) s"; kill $SERVER; exit 0
+            fi
+            kill -0 $SERVER 2>/dev/null || { echo "::error::the panel exited"; break; }
+            sleep 2
+          done
+          echo "::error::the panel did not answer"
+          echo "--- panel output"; cat panel.log
+          kill -ABRT $SERVER 2>/dev/null && sleep 2 && cat panel.log
+          exit 1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build the UI for the source package
+        # the repository does not keep the built UI; the source package ships it,
+        # so a user without Node.js can still install from it
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=$(sed -n 's/^base_commit=//p' VERSION | tr -d '\r')
+          git init -q llama.cpp
+          git -C llama.cpp remote add origin https://github.com/ggml-org/llama.cpp
+          git -C llama.cpp fetch -q --depth 1 origin "$BASE"
+          git -C llama.cpp checkout -q --detach FETCH_HEAD
+          python install.py llama.cpp --build-ui
+          mkdir ui-dist
+          cp -r llama.cpp/ui/apps/chat/dist/. ui-dist/
+          test -f ui-dist/index.html
+
+      - name: Source package
+        # the install.py package (build from source), next to the ready-made builds
+        run: |
+          python build_package.py --out dist-src
+          cp dist-src/*.zip dist-src/*.zip.sha256 dist/
+
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS
+
+      - name: Attach the archives to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # A release for this tag may already exist: one made by hand on GitHub,
+          # or the draft an earlier run for this tag made. Attach the archives to
+          # it, replacing older copies, instead of creating another draft beside
+          # it: v0.1.0 was published by hand with only the source zip while every
+          # run's archives sat in unpublished drafts that nobody else can see.
+          if gh release view "$GITHUB_REF_NAME" --json isDraft >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            echo "attached to the existing release $GITHUB_REF_NAME"
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --draft --title "$GITHUB_REF_NAME" \
+              --notes "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md)."
+            echo "created a DRAFT release: publish it on the Releases page"
+          fi

@@ -1,0 +1,28 @@
+# User unit for the integrations panel backend (Linux).
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp llama-panel.service ~/.config/systemd/user/
+#   # edit the three paths below if the checkout is not ~/llama.cpp
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now llama-panel.service
+#   systemctl --user status llama-panel.service
+#
+# The backend must import the modules it ships with, so WorkingDirectory is
+# the backend directory itself. Use the venv created by:
+#   python install.py ~/llama.cpp --setup-backend
+
+[Unit]
+Description=llama.cpp integrations panel backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/llama.cpp/panel/backend
+ExecStart=%h/llama.cpp/panel/backend/.venv/bin/python %h/llama.cpp/panel/backend/server.py
+Environment=PANEL_PORT=9010
+Environment=LLAMA_SERVER_URL=http://127.0.0.1:8080
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

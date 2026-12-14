@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  User LaunchAgent for the panel backend (macOS).
+
+    cp com.llamacpp.panel.plist ~/Library/LaunchAgents/
+    # edit the two paths below if the checkout is not ~/llama.cpp
+    launchctl load ~/Library/LaunchAgents/com.llamacpp.panel.plist
+    launchctl list | grep llamacpp
+
+  Logs: /tmp/llama-panel.log and /tmp/llama-panel.err.log
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.llamacpp.panel</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/YOU/llama.cpp/panel/backend/.venv/bin/python</string>
+		<string>/Users/YOU/llama.cpp/panel/backend/server.py</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/YOU/llama.cpp/panel/backend</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PANEL_PORT</key>
+		<string>9010</string>
+		<key>LLAMA_SERVER_URL</key>
+		<string>http://127.0.0.1:8080</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/tmp/llama-panel.log</string>
+	<key>StandardErrorPath</key>
+	<string>/tmp/llama-panel.err.log</string>
+</dict>
+</plist>
