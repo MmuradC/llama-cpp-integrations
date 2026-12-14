@@ -37,6 +37,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      # npm 11+ is needed: npm 10 rejects the UI lock file (optional peer of @sveltejs/kit)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
       - name: Version
         shell: bash
         run: |
@@ -130,7 +135,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Build the UI for the source package
         # the repository does not keep the built UI; the source package ships it,

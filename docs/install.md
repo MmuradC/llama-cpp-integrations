@@ -85,7 +85,7 @@ half-modified.
 |---|---|
 | Python | 3.10 or newer (installer and backend) |
 | llama.cpp | a clean checkout of the pinned release (`v1.1.1`) |
-| Build | CMake, a C/C++ toolchain, Node.js 20+ **only if you rebuild the UI** |
+| Build | CMake, a C/C++ toolchain, Node.js 24+ (npm 11+) **only if you rebuild the UI** |
 | Optional | NVIDIA driver for GPU stats; `rag_core.py` for RAG |
 
 Linux x86_64, macOS arm64/x86_64 and Windows x64 are supported. The package is
@@ -126,7 +126,7 @@ What the installer does:
 4. Copies the prebuilt UI bundle to `ui/apps/chat/dist` (a previous `dist` is
    renamed to `ui/apps/chat/dist.integrations-backup-<timestamp>` first). Only the
    source package from a release has that bundle; a `git clone` does not, so pass
-   `--build-ui` there (needs Node.js 20 or newer).
+   `--build-ui` there (needs Node.js 24 or newer (npm 11+)).
 5. With `--setup-backend`, creates `panel/backend/.venv` and pip-installs
    `panel/backend/requirements.txt`. This needs network access once.
 6. Writes `panel/.install-state.json`, which `verify.py` and `uninstall.py`

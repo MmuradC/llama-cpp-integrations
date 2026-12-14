@@ -87,7 +87,7 @@ There are two ways to install it:
 |---|---|---|
 | Best for | trying it out | a GPU, or any other system |
 | Runs on | CPU (Metal on macOS) | whatever you build for |
-| Needs | Python 3.10 or newer | Git, Python 3.10+, CMake, a C/C++ compiler, Node.js 20+ (builds the web UI) |
+| Needs | Python 3.10 or newer | Git, Python 3.10+, CMake, a C/C++ compiler, Node.js 24+ with npm 11+ (builds the web UI) |
 
 Either way, the web UI opens at <http://127.0.0.1:8080>. To use another port,
 set `LLAMA_UI_PORT` for both programs.
@@ -195,7 +195,7 @@ git -C llama.cpp checkout v1.1.1
 python3 llama-cpp-integrations/install.py llama.cpp --setup-backend --build-ui
 ```
 
-`--build-ui` builds the web UI with npm, so it needs Node.js 20 or newer. The built UI is not
+`--build-ui` builds the web UI with npm, so it needs Node.js 24 or newer (npm 11+; npm 10 rejects the UI lock file). The built UI is not
 kept in the repository; to build without Node.js, take the source package from the
 [latest release](https://github.com/MmuradC/llama-cpp-integrations/releases/latest) (it contains
 the built UI) instead of the `git clone`, and leave `--build-ui` out.
