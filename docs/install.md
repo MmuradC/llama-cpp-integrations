@@ -99,8 +99,8 @@ Unzip anywhere and point the installer at the checkout. Nothing is written
 outside the checkout, so keep the package folder wherever you like.
 
 ```bash
-unzip llama-cpp-integrations-0.1.0.zip
-cd llama-cpp-integrations-0.1.0
+unzip llama-cpp-integrations-0.1.1.zip
+cd llama-cpp-integrations-0.1.1
 
 # dry run first: prints every file it would change and writes nothing
 python3 install.py /path/to/llama.cpp --check

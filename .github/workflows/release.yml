@@ -63,17 +63,27 @@ jobs:
           git -C llama.cpp fetch -q --depth 1 origin "$BASE"
           git -C llama.cpp checkout -q --detach FETCH_HEAD
 
-      - name: Install the panel
-        run: python install.py llama.cpp
+      # The UI is built here, on its own, so that a failure stops the job. Left to
+      # CMake, a failed UI build only prints a warning and the binary ships without a UI.
+      - name: Install the panel and build the UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          python install.py llama.cpp --build-ui
+          test -f llama.cpp/ui/apps/chat/dist/index.html
 
       - name: Build llama-server
         shell: bash
         run: |
+          set -euo pipefail
           cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release \
             -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DLLAMA_BUILD_TESTS=OFF \
             -DLLAMA_BUILD_UI=ON -DLLAMA_USE_PREBUILT_UI=OFF \
             -DLLAMA_BUILD_BORINGSSL=ON
-          cmake --build build --config Release --target llama-server --parallel 4
+          cmake --build build --config Release --target llama-server --parallel 4 2>&1 | tee build.log
+          # the binary must carry the UI: "embedded 0 assets" means it does not
+          grep -E "UI: embedded [1-9][0-9]* assets" build.log || {
+            echo "::error::llama-server was built without the embedded UI"; exit 1; }
 
       - name: Package
         shell: bash

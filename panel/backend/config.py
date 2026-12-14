@@ -43,7 +43,7 @@ def _platform_config_base() -> Path:
 
 
 # Keep equal to package_version in VERSION and overlay/manifest.json (tests/test_overlay.py checks it). The panel ships without VERSION.
-PANEL_VERSION = "0.1.0"
+PANEL_VERSION = "0.1.1"
 
 # An explicit PANEL_CONFIG_DIR relocates config, secrets and state together, so a test install touches nothing in the real ~/.config/mcp-secrets.
 _EXPLICIT_CONFIG_DIR = os.environ.get("PANEL_CONFIG_DIR")

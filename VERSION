@@ -1,4 +1,4 @@
-package_version=0.1.0
+package_version=0.1.1
 base_commit=1579b02545274244eb159d204218d8dfab37baf0
 base_repo=https://github.com/ggml-org/llama.cpp
 base_tag=v1.1.1

@@ -2,6 +2,11 @@
 
 The 1.x numbers below 0.1.0 were internal builds made before the first public release.
 
+## 0.1.1: the release builds carry the web UI
+
+- **The ready-made builds had no web UI.** In 0.1.0 the release workflow let CMake build the UI; when that step failed, CMake only printed a warning and `llama-server` shipped without an interface (`/` answered 404). The workflow now builds the UI in its own step, which stops the job on failure, and fails the job when the binary does not embed any UI assets. The 0.1.0 archives are affected (checked on Linux; the Windows build log showed the same warning); use 0.1.1.
+- `verify.py` has `--no-ui-dist` for an install made without the prebuilt UI, and the UI needs Node.js 24 (npm 11+): npm 10 rejects its lock file.
+
 ## 0.1.0 (first public release): skills you can edit, a machine-aware folder picker, no Plan mode
 
 - **The "Long chats" card is gone from Integrations.** Its switch and token threshold only wrote `llama.autoCompact` and `llama.autoCompactTokens` to the browser; nothing read them, because automatic compaction left the package when llama.cpp got `/compact`. The two keys are unused and can be deleted.

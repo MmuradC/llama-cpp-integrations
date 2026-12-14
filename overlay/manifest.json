@@ -1,6 +1,6 @@
 {
   "package": "llama-cpp-integrations",
-  "package_version": "0.1.0",
+  "package_version": "0.1.1",
   "base": {
     "repo": "https://github.com/ggml-org/llama.cpp",
     "commit": "1579b02545274244eb159d204218d8dfab37baf0",
