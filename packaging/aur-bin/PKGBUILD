@@ -7,7 +7,7 @@
 # After a new release: run `updpkgsums`, then `makepkg --printsrcinfo > .SRCINFO`.
 
 pkgname=llama-cpp-integrations-bin
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="llama.cpp server with an integrations panel: providers, groups, skills, notifications (prebuilt, CPU)"
 arch=('x86_64')
@@ -19,7 +19,7 @@ makedepends=('python-pip')
 provides=('llama-cpp-integrations')
 conflicts=('llama-cpp-integrations')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/llama-cpp-integrations-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('REPLACE_WITH_SHA256_OF_THE_RELEASE_ARCHIVE')
+sha256sums=('0b5f199186681aedc4832ed4c647df91313d0df89ec768f2db63c248c13d807c')
 
 build() {
   # The backend runs on the exact versions it was tested with. Arch ships newer

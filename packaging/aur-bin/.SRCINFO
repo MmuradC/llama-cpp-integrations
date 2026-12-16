@@ -1,6 +1,6 @@
 pkgbase = llama-cpp-integrations-bin
 	pkgdesc = llama.cpp server with an integrations panel: providers, groups, skills, notifications (prebuilt, CPU)
-	pkgver = 0.1.1
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/MmuradC/llama-cpp-integrations
 	arch = x86_64
@@ -13,7 +13,7 @@ pkgbase = llama-cpp-integrations-bin
 	conflicts = llama-cpp-integrations
 	options = !debug
 	options = !strip
-	source = llama-cpp-integrations-bin-0.1.1.tar.gz::https://github.com/MmuradC/llama-cpp-integrations/releases/download/v0.1.1/llama-cpp-integrations-0.1.1-linux-x86_64.tar.gz
-	sha256sums = REPLACE_WITH_SHA256_OF_THE_RELEASE_ARCHIVE
+	source = llama-cpp-integrations-bin-0.2.0.tar.gz::https://github.com/MmuradC/llama-cpp-integrations/releases/download/v0.2.0/llama-cpp-integrations-0.2.0-linux-x86_64.tar.gz
+	sha256sums = 0b5f199186681aedc4832ed4c647df91313d0df89ec768f2db63c248c13d807c
 
 pkgname = llama-cpp-integrations-bin
