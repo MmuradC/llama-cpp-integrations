@@ -2,8 +2,10 @@
 #
 # Runs on every push to main and every pull request. It checks out
 # the pinned llama.cpp commit, installs the package into it, sets up the
-# backend venv, and runs the installer, overlay and backend suites on Linux,
-# macOS (arm64) and Windows.
+# backend venv, and runs the installer, overlay and backend suites on Linux
+# and Windows. macOS (arm64) joins only for a release tag (v*) and a manual
+# run: GitHub's hosted macOS runners often keep a job waiting for minutes, so
+# everyday pushes skip them and a release is still checked on all three.
 #
 # The Playwright suites are not run here: they need a live llama-server and a
 # browser, which is a separate job once such a runner exists.
@@ -13,6 +15,7 @@ name: panel-package
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -27,7 +30,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, windows-2022]
+        # macOS only for a release tag or a manual run (see the top of this file)
+        os: ${{ fromJSON((startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && '["ubuntu-latest", "macos-15", "windows-2022"]' || '["ubuntu-latest", "windows-2022"]') }}
 
     steps:
       - uses: actions/checkout@v4
