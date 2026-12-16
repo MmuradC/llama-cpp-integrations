@@ -30,7 +30,7 @@ Xcode command line tools (`xcode-select --install`).
 ```bash
 git clone https://github.com/MmuradC/llama-cpp-integrations.git
 git clone https://github.com/ggml-org/llama.cpp.git
-git -C llama.cpp checkout v1.1.1
+git -C llama.cpp checkout v1.2.0
 python3 llama-cpp-integrations/install.py llama.cpp --setup-backend
 cmake -S llama.cpp -B llama.cpp/build
 cmake --build llama.cpp/build --target llama-server -j
@@ -56,7 +56,7 @@ Needs [Git](https://git-scm.com/download/win),
 ```powershell
 git clone https://github.com/MmuradC/llama-cpp-integrations.git
 git clone https://github.com/ggml-org/llama.cpp.git
-git -C llama.cpp checkout v1.1.1
+git -C llama.cpp checkout v1.2.0
 python llama-cpp-integrations\install.py llama.cpp --setup-backend
 cmake -S llama.cpp -B llama.cpp\build
 cmake --build llama.cpp\build --config Release --target llama-server -j
@@ -74,8 +74,8 @@ llama.cpp\panel\backend\.venv\Scripts\python.exe llama.cpp\panel\backend\server.
 
 ## Details
 
-The package is pinned to llama.cpp release `v1.1.1`
-(commit `1579b02545274244eb159d204218d8dfab37baf0`). The installer matches every
+The package is pinned to llama.cpp release `v1.2.0`
+(commit `7b923e60af99239b876f33c192b736623ab573cf`). The installer matches every
 file it replaces by SHA-256, so a checkout at another commit is refused instead of
 half-modified.
 
@@ -84,7 +84,7 @@ half-modified.
 | | |
 |---|---|
 | Python | 3.10 or newer (installer and backend) |
-| llama.cpp | a clean checkout of the pinned release (`v1.1.1`) |
+| llama.cpp | a clean checkout of the pinned release (`v1.2.0`) |
 | Build | CMake, a C/C++ toolchain, Node.js 24+ (npm 11+) **only if you rebuild the UI** |
 | Optional | NVIDIA driver for GPU stats; `rag_core.py` for RAG |
 
@@ -180,13 +180,13 @@ Rebuild llama-server afterwards.
 
 Builds before 0.1.0 were pinned to older llama.cpp commits (`59d5fad`, then
 `d854d98`), where the chat UI lived in `tools/ui`. That layout is gone in
-v1.1.1, so an older install cannot be upgraded in place: uninstall it with the
-package it came from, check the tree out at `v1.1.1`, then install this one:
+v1.2.0, so an older install cannot be upgraded in place: uninstall it with the
+package it came from, check the tree out at `v1.2.0`, then install this one:
 
 ```bash
 python3 old-package/uninstall.py /path/to/llama.cpp
 git -C /path/to/llama.cpp fetch --tags
-git -C /path/to/llama.cpp checkout v1.1.1
+git -C /path/to/llama.cpp checkout v1.2.0
 python3 install.py /path/to/llama.cpp
 ```
 

@@ -11,6 +11,8 @@
  */
 
 import {
+	ContextOverflowError,
+	type ContextOverflowInfo,
 	createHarness,
 	type InferenceClient,
 	type InferenceEvent,
@@ -20,17 +22,22 @@ import {
 	type ToolContext,
 	type ToolResult
 } from '@ggml-org/llama-harness';
-import { DEFAULT_AGENTIC_CONFIG, NEWLINE, SETTINGS_KEYS } from '#lib/constants/index.ts';
+import {
+	COMPACTION,
+	DEFAULT_AGENTIC_CONFIG,
+	NEWLINE,
+	SETTINGS_KEYS
+} from '#lib/constants/index.ts';
 import {
 	AUDIO_MIME_TO_EXTENSION,
 	DATA_URI_BASE64_REGEX,
 	DEFAULT_AUDIO_EXTENSION,
 	DEFAULT_IMAGE_EXTENSION,
 	IMAGE_MIME_TO_EXTENSION,
-	MCP_ATTACHMENT_NAME_PREFIX,
-	MIME_TYPE_PREFIXES
+	MCP_ATTACHMENT_NAME_PREFIX
 } from '#lib/constants/index.ts';
 import { BuiltInTool, ToolPermissionDecision, ToolSource } from '#lib/enums/index.ts';
+import { parseToolArguments } from '#lib/extensions/built-in-tools/arguments.ts';
 import {
 	AttachmentType,
 	HarnessEventType,
@@ -39,23 +46,15 @@ import {
 	MimeTypePrefix,
 	ToolCallType
 } from '#lib/enums/index.ts';
+import { extensions } from '#lib/extensions/index.ts';
 import { ChatService } from '#lib/services/index.ts';
-// llama-cpp-integrations: the panel's browser-side tools, chat devices and file backups
-import {
-	backupBeforeEdit,
-	boundedSignal,
-	executeClientTool
-} from '#lib/services/client-tools.service.ts';
-import { type HostToolsChat, HostToolsService } from '#lib/services/host-tools.service.ts';
-import { ReadMediaService } from '#lib/services/read-media.service.ts';
-import { SandboxService } from '#lib/services/sandbox.service.ts';
-import { SearchChatsService } from '#lib/services/search-chats.service.ts';
-import { ToolsService } from '#lib/services/tools.service.ts';
 // direct imports between stores, not via the barrel, to avoid circular deps
 import { AgenticGates } from '#lib/stores/agentic/gates.svelte.ts';
-import { backgroundTasksStore } from '#lib/stores/background-tasks.svelte.ts';
+// llama-cpp-integrations: a chat's device can refuse a built-in file or shell tool, and an edit is backed up first
+import { backupBeforeEdit } from '#lib/services/client-tools.service.ts';
+import { HostToolsService } from '#lib/services/host-tools.service.ts';
+import { runsOnServer } from '#lib/utils/host-tools.ts';
 import { conversationsStore } from '#lib/stores/conversations/index.svelte.ts';
-import { mcpStore } from '#lib/stores/mcp/index.svelte.ts';
 import { modelsStore } from '#lib/stores/models/index.svelte.ts';
 import { settingsStore } from '#lib/stores/settings/index.svelte.ts';
 import { toolsStore } from '#lib/stores/tools.svelte.ts';
@@ -75,43 +74,38 @@ import type {
 	AgenticFlowParams,
 	AgenticFlowResult,
 	AgenticSession,
-	MCPToolCall,
+	OpenAIToolDefinition,
 	SettingsConfigType,
 	ToolExecutionResult
 } from '#lib/types/index.ts';
-import type { OpenAIToolDefinition } from '#lib/types/mcp.js';
 import { createAsyncQueue } from '#lib/utils/async-queue.ts';
-import {
-	executeBrowserInfoTool,
-	executeGetDatetimeTool,
-	isAbortError,
-	throwIfAborted
-} from '#lib/utils/index.ts';
+import { isAbortError, throwIfAborted, timingsTokens } from '#lib/utils/index.ts';
 import { toolResultMediaParts } from '#lib/utils/media-content-parts.ts';
-import type { AgenticPhase } from '#lib/types/agentic.js';
-import { isClientTool } from '#lib/utils/client-tools.ts';
-import { runsOnServer } from '#lib/utils/host-tools.ts';
-import { checkToolBudget } from '#lib/utils/tool-context-budget.ts';
 import { SvelteMap } from 'svelte/reactivity';
-import { toast } from 'svelte-sonner';
+
+/** A server error about the context's size, as the harness's overflow error a run recovers from. */
+function asContextOverflow(error: unknown): unknown {
+	const contextInfo = (error as { contextInfo?: ContextOverflowInfo } | null)?.contextInfo;
+
+	return contextInfo ? new ContextOverflowError((error as Error).message, contextInfo) : error;
+}
+
+/**
+ * Whether a response's timings show it filled the context of `model`, the run's, or else the active
+ * conversation's: the server stops one token short of it.
+ */
+function fillsContext(timings: ChatMessageTimings | undefined, model?: string): boolean {
+	const contextTotal = model ? modelsStore.contextSizeOf(model) : modelsStore.activeContextSize;
+
+	return !!timings && contextTotal !== null && timingsTokens(timings) + 1 >= contextTotal;
+}
 
 // llama-cpp-integrations ------------------------------------------------------
 
-/** Longest a built-in file or search tool may take before its request is given up. */
-const SERVER_TOOL_TIMEOUT_MS = 120_000;
-
-// Tool definitions do not change between turns, so warn once per distinct
-// context/tool-size pair instead of on every message in the conversation.
-let lastToolBudgetWarning = '';
-
 /**
  * Misspellings models reach for when they mean a built-in tool: `exec_command`,
- * `shell` and `bash` for `exec_shell_command`. Each is a wasted round trip on a
- * slow local model, and the "Unknown tool" error does not say which name was meant.
- *
- * The alias is applied only when the misspelling is NOT itself a real tool and
- * the canonical name IS in the current tool list, so a server that genuinely
- * exposes `shell` wins over this table.
+ * `shell` and `bash` for `exec_shell_command`. Applied only when the misspelling is NOT
+ * itself a real tool and the canonical name IS in the current tool list.
  */
 const TOOL_NAME_ALIASES: Record<string, string> = {
 	bash: BuiltInTool.SERVER_EXEC_SHELL_COMMAND,
@@ -121,7 +115,6 @@ const TOOL_NAME_ALIASES: Record<string, string> = {
 	shell_command: BuiltInTool.SERVER_EXEC_SHELL_COMMAND
 };
 
-/** Map a model-emitted tool name onto a real one; unknown names pass through. */
 function resolveToolName(name: string): string {
 	if (!name || toolsStore.getToolSource(name) !== null) return name;
 
@@ -132,7 +125,6 @@ function resolveToolName(name: string): string {
 	return canonical;
 }
 
-/** Streamed tool calls with their names mapped through {@link resolveToolName}. */
 function withResolvedToolNames<T extends { function?: { name?: string } }>(calls: T[]): T[] {
 	return calls.map((call) => {
 		const name = call?.function?.name;
@@ -156,8 +148,6 @@ function createDefaultSession(): AgenticSession {
 		lastError: null,
 		liveLlm: null,
 		pendingPermissionRequest: null,
-		phase: null,
-		phaseSince: null,
 		startedAt: null,
 		streamingToolCall: null,
 		toolCallStartedAt: {},
@@ -223,18 +213,6 @@ class AgenticStore {
 	private gates = new AgenticGates();
 	private sessions = new SvelteMap<string, AgenticSession>();
 
-	get isAnyRunning(): boolean {
-		for (const session of this.sessions.values()) {
-			if (session.isRunning) return true;
-		}
-
-		return false;
-	}
-
-	get isReady(): boolean {
-		return true;
-	}
-
 	clearError(conversationId: string): void {
 		this.updateSession(conversationId, { lastError: null });
 	}
@@ -268,32 +246,16 @@ class AgenticStore {
 		return this.gates.consumePendingSteeringMessage(conversationId);
 	}
 
-	getActiveSessions(): Array<{ conversationId: string; session: AgenticSession }> {
-		const active: Array<{ conversationId: string; session: AgenticSession }> = [];
-
-		for (const [conversationId, session] of this.sessions.entries()) {
-			if (session.isRunning) active.push({ conversationId, session });
-		}
-
-		return active;
-	}
-
 	getConfig(settings: SettingsConfigType): AgenticConfig {
 		const maxTurns = Number(settings.agenticMaxTurns) || DEFAULT_AGENTIC_CONFIG.maxTurns;
-		const hasTools =
-			mcpStore.hasEnabledServers() ||
-			toolsStore.serverTools.length > 0 ||
-			toolsStore.browserTools.length > 0 ||
-			toolsStore.customTools.length > 0;
+		const hasTools = toolsStore.providers.some(
+			(provider) => (provider.enabled?.() ?? true) && provider.isConfigured()
+		);
 
 		return {
 			enabled: hasTools && DEFAULT_AGENTIC_CONFIG.enabled,
 			maxTurns
 		};
-	}
-
-	getCurrentTurn(conversationId: string): number {
-		return this.sessions.get(conversationId)?.currentTurn ?? 0;
 	}
 
 	getExecutingToolCallId(conversationId: string): string | null {
@@ -314,26 +276,31 @@ class AgenticStore {
 		return this.sessions.get(conversationId)?.liveLlm ?? null;
 	}
 
+	/** llama-cpp-integrations: the ask_user question waiting for an answer, if any. */
+	getPendingQuestion(conversationId: string) {
+		return this.gates.getPendingQuestion(conversationId);
+	}
+
+	requestAnswer(
+		conversationId: string,
+		question: string,
+		options: string[],
+		multi: boolean,
+		signal?: AbortSignal
+	) {
+		return this.gates.requestAnswer(conversationId, question, options, multi, signal);
+	}
+
+	resolveQuestion(conversationId: string, answer: string[] | null): void {
+		this.gates.resolveQuestion(conversationId, answer);
+	}
+
 	getPendingContinueRequest(conversationId: string): boolean {
 		return this.gates.getPendingContinueRequest(conversationId);
 	}
 
 	getPendingPermissionRequest(conversationId: string): PendingPermissionRequest | null {
 		return this.gates.getPendingPermissionRequest(conversationId);
-	}
-
-	/** llama-cpp-integrations: the ask_user question waiting for an answer, if any. */
-	getPendingQuestion(conversationId: string) {
-		return this.gates.getPendingQuestion(conversationId);
-	}
-
-	/** llama-cpp-integrations: what the running flow is doing now, and since when. */
-	getPhase(conversationId: string): { phase: AgenticPhase; since: number } | null {
-		const session = this.sessions.get(conversationId);
-
-		return session?.phase && session.phaseSince !== null
-			? { phase: session.phase, since: session.phaseSince }
-			: null;
 	}
 
 	getPendingSteeringMessageContent(conversationId: string): string | null {
@@ -358,10 +325,6 @@ class AgenticStore {
 	/** When the running flow started (ms since epoch), or null when idle. */
 	getStartedAt(conversationId: string): number | null {
 		return this.sessions.get(conversationId)?.startedAt ?? null;
-	}
-
-	getStreamingToolCall(conversationId: string): { name: string; arguments: string } | null {
-		return this.sessions.get(conversationId)?.streamingToolCall ?? null;
 	}
 
 	/** When a call of the running flow started (ms since epoch), or null when it has not. */
@@ -415,10 +378,6 @@ class AgenticStore {
 		this.gates.resolveContinue(conversationId, shouldContinue);
 	}
 
-	resolveQuestion(conversationId: string, answer: string[] | null): void {
-		this.gates.resolveQuestion(conversationId, answer);
-	}
-
 	resolvePermission(conversationId: string, decision: ToolPermissionDecision): void {
 		this.gates.resolvePermission(conversationId, decision);
 	}
@@ -444,32 +403,7 @@ class AgenticStore {
 			return { handled: false };
 		}
 
-		const hasMcpServers = conversationsStore.preferences.policyEnabledServerIds().length > 0;
-
 		console.log(`[AgenticStore] Starting agentic flow with ${tools.length} tools`);
-
-		// llama-cpp-integrations: a router can expose every MCP server's schemas at once; on a
-		// small context that alone is larger than the window, and the server answers 400
-		// without reading the message. Fall back to a plain (tool-free) reply instead.
-		const budget = checkToolBudget(
-			tools,
-			[],
-			modelsStore.props.getModelContextSize(options.model ?? modelsStore.selectedModelName ?? '')
-		);
-
-		if (!budget.fits) {
-			const signature = `${budget.contextTokens}:${budget.toolTokens}`;
-
-			if (signature !== lastToolBudgetWarning) {
-				lastToolBudgetWarning = signature;
-				toast.warning(
-					`Tools were skipped: their definitions need about ${Math.round(budget.toolTokens / 1000)}k tokens, but this model has ${Math.round(budget.contextTokens / 1000)}k context. Turn off some MCP servers or tools, or load the model with a larger context.`,
-					{ duration: 10_000 }
-				);
-			}
-
-			return { handled: false };
-		}
 
 		const normalizedMessages: ApiChatMessageData[] = await ChatService.normalizeMessagesForApi(
 			messages,
@@ -487,7 +421,7 @@ class AgenticStore {
 			totalToolCalls: 0
 		});
 
-		if (hasMcpServers) mcpStore.acquireConnection();
+		const flowCleanups = this.startFlowHooks(conversationId);
 
 		try {
 			await this.executeAgenticLoop({
@@ -513,20 +447,27 @@ class AgenticStore {
 				flowRootMessageId: null,
 				isRunning: false,
 				liveLlm: null,
-				phase: null,
-				phaseSince: null,
 				startedAt: null,
 				toolCallStartedAt: {}
 			});
 
-			if (hasMcpServers) {
-				await mcpStore
-					.releaseConnection()
-					.catch((err: unknown) =>
-						console.warn('[AgenticStore] Failed to release MCP connection:', err)
-					);
+			for (const cleanup of flowCleanups) {
+				try {
+					await cleanup();
+				} catch (err) {
+					console.warn('[AgenticStore] A flow hook failed to clean up:', err);
+				}
 			}
 		}
+	}
+
+	/** llama-cpp-integrations: the chat a tool call belongs to, for its device. */
+	private conversationFor(conversationId: string) {
+		const active = conversationsStore.activeConversation;
+
+		if (active?.id === conversationId) return active;
+
+		return conversationsStore.conversations?.find((c) => c.id === conversationId) ?? null;
 	}
 
 	private buildAttachmentName(mimeType: string, index: number): string {
@@ -538,8 +479,8 @@ class AgenticStore {
 	}
 
 	/**
-	 * Run a tool call where its source runs it: on llama-server, in the
-	 * browser or on an MCP server. Throws when the call fails.
+	 * Run a tool call with the provider that lists it: llama-server's, the
+	 * browser's or an extension's. Throws when the call fails.
 	 */
 	private async dispatchTool(params: {
 		callbacks: AgenticFlowCallbacks;
@@ -549,128 +490,26 @@ class AgenticStore {
 		toolCall: ToolCall;
 	}): Promise<ToolExecutionResult> {
 		const { callbacks, context, conversationId, effectiveModel, toolCall } = params;
-		const { signal } = context;
 		const toolName = toolCall.function.name;
-		const toolSource = toolsStore.getToolSource(toolName);
+		const source = toolsStore.getToolSource(toolName);
+		const provider = source ? toolsStore.providerFor(source) : undefined;
 
-		if (
-			toolSource === ToolSource.SERVER &&
-			toolName === BuiltInTool.SERVER_EXEC_SHELL_COMMAND &&
-			callbacks.createToolResultMessage &&
-			callbacks.updateToolResultMessage
-		) {
-			const args = this.parseToolArguments(toolCall.function.arguments);
-			const cwd = conversationsStore.activeConversation?.cwd;
+		if (!provider) throw new Error(`Unknown tool: ${toolName}`);
 
-			// the first update creates the result message, so the output shows live
-			context.update('');
+		// live output needs a result message that can change while the tool runs
+		const showsLiveOutput = !!(
+			callbacks.createToolResultMessage && callbacks.updateToolResultMessage
+		);
 
-			let accumulated = '';
-			let isError = false;
-
-			// the command can move to the background from its row while it runs, as a task of
-			// this conversation
-			try {
-				for await (const ev of ToolsService.streamTool(
-					toolName,
-					args,
-					signal,
-					cwd,
-					conversationId
-				)) {
-					if (ev.execId !== undefined) {
-						backgroundTasksStore.attach(conversationId, toolCall.id, ev.execId);
-					}
-
-					if (ev.chunk !== null) {
-						accumulated += ev.chunk;
-						context.update(accumulated);
-					}
-
-					if (ev.done) {
-						if (ev.error) {
-							accumulated = accumulated
-								? `${accumulated}\nError: ${ev.error}`
-								: `Error: ${ev.error}`;
-							context.update(accumulated);
-							isError = true;
-						}
-
-						break;
-					}
-				}
-			} finally {
-				backgroundTasksStore.forget(toolCall.id);
+		return provider.execute(
+			{ arguments: toolCall.function.arguments, id: toolCall.id, name: toolName },
+			{
+				conversationId,
+				model: effectiveModel,
+				signal: context.signal,
+				update: showsLiveOutput ? (content) => context.update(content) : undefined
 			}
-
-			return { content: accumulated, isError };
-		}
-
-		if (toolSource === ToolSource.SERVER) {
-			const args = this.parseToolArguments(toolCall.function.arguments);
-			const cwd = conversationsStore.activeConversation?.cwd;
-
-			// llama-cpp-integrations: keep the previous version of a file this call is about
-			// to change, so file_restore can undo it
-			this.setPhase(conversationId, 'backup');
-			await backupBeforeEdit(toolName, args, { cwd, signal });
-			this.setPhase(conversationId, 'tool');
-
-			// File and search tools answer in milliseconds; a request on a dead connection
-			// would otherwise hold the whole loop forever
-			return ToolsService.executeTool(
-				toolName,
-				args,
-				boundedSignal(signal, SERVER_TOOL_TIMEOUT_MS),
-				cwd,
-				conversationId
-			);
-		}
-
-		if (toolSource === ToolSource.BROWSER) {
-			const args = this.parseToolArguments(toolCall.function.arguments);
-
-			if (toolName === BuiltInTool.BROWSER_GET_DATETIME) return executeGetDatetimeTool();
-
-			if (toolName === BuiltInTool.SERVER_GET_INFO) return executeBrowserInfoTool();
-
-			if (toolName === BuiltInTool.BROWSER_SEARCH_CHATS) {
-				return SearchChatsService.executeTool(args, conversationId);
-			}
-
-			// llama-cpp-integrations: memory, skills, plan, ask_user and file undo
-			if (isClientTool(toolName)) {
-				return executeClientTool(toolName, args, {
-					askUser: (question, options, multi) =>
-						this.gates.requestAnswer(conversationId, question, options, multi, signal),
-					chatId: conversationId,
-					cwd: conversationsStore.activeConversation?.cwd,
-					signal
-				});
-			}
-
-			if (toolName === BuiltInTool.BROWSER_READ_MEDIA) {
-				return ReadMediaService.executeTool(
-					args,
-					{
-						audio: modelsStore.props.modelSupportsAudio(effectiveModel),
-						vision: modelsStore.props.modelSupportsVision(effectiveModel)
-					},
-					signal,
-					conversationsStore.activeConversation?.cwd
-				);
-			}
-
-			return SandboxService.executeTool(toolName, args, signal);
-		}
-
-		const mcpCall: MCPToolCall = {
-			function: { arguments: toolCall.function.arguments, name: toolName },
-			id: toolCall.id
-		};
-		const executionResult = await mcpStore.executeTool(mcpCall, signal);
-
-		return { content: executionResult.content, isError: false };
+		);
 	}
 
 	/**
@@ -699,6 +538,7 @@ class AgenticStore {
 			onTimings,
 			onToolCallsStreaming,
 			onTurnComplete,
+			prepareTurn,
 			updateToolResultMessage
 		} = callbacks;
 		// the task's wall time, waits included, is stamped on every timings the run reports
@@ -712,6 +552,10 @@ class AgenticStore {
 		}));
 		// result messages of streaming tools, created while the tool runs, by tool call id
 		const streamedResults = new SvelteMap<string, { content: string; messageId: string }>();
+
+		// what the last request read and wrote, to measure the context before the next one
+		let lastTimings: ChatMessageTimings | undefined;
+
 		const events = harness.run(toAgenticMessages(messages) as Message[], harnessTools, signal, {
 			interrupted: () => this.gates.hasPendingSteeringMessage(conversationId),
 			maxTurns: agenticConfig.maxTurns,
@@ -723,6 +567,11 @@ class AgenticStore {
 				await new Promise((r) => setTimeout(r, 0));
 
 				return shouldContinue;
+			},
+			prepareTurn: async () => {
+				const prepared = await prepareTurn?.(lastTimings);
+
+				return prepared && (toAgenticMessages(prepared) as Message[]);
 			}
 		});
 
@@ -734,7 +583,6 @@ class AgenticStore {
 			switch (event.type) {
 				case HarnessEventType.TURN_START:
 					this.updateSession(conversationId, { currentTurn: event.turn });
-					this.setPhase(conversationId, 'model');
 					lastStreamingToolCallName = '';
 					lastStreamingToolCallArgsLength = 0;
 
@@ -781,6 +629,8 @@ class AgenticStore {
 				case HarnessEventType.TIMINGS:
 					onTimings?.(event.timings, event.progress);
 
+					if (event.timings) lastTimings = event.timings;
+
 					// completed turns + in-flight turn live counts
 					if (event.llm) this.updateSession(conversationId, { liveLlm: event.llm });
 
@@ -798,7 +648,6 @@ class AgenticStore {
 
 				case HarnessEventType.MESSAGE:
 					this.updateSession(conversationId, { streamingToolCall: null });
-					this.setPhase(conversationId, null);
 
 					if (event.toolCalls && !event.final) {
 						totalToolCallCount += event.toolCalls.length;
@@ -876,6 +725,10 @@ class AgenticStore {
 				case HarnessEventType.DONE:
 					onFlowComplete?.(withTotalTime(event.timings, startedAt));
 
+					// the output limit cut a tool call short, so it never ran: say so rather than end quietly
+					if (event.reason === COMPACTION.FINISH_CUT && lastStreamingToolCallName)
+						throw new Error(COMPACTION.TOOL_CALL_CUT_ERROR);
+
 					break;
 
 				case HarnessEventType.ERROR:
@@ -900,23 +753,15 @@ class AgenticStore {
 		const { callbacks, context, conversationId, effectiveModel, toolCall } = params;
 		const toolName = toolCall.function.name;
 		const serverLabel = toolsStore.getToolServerLabel(toolName);
+
+		// llama-cpp-integrations: a built-in file or shell tool cannot reach a folder on another
+		// machine (the chat's device): say so instead of asking to run it
 		const toolSource = toolsStore.getToolSource(toolName);
-
-		// llama-cpp-integrations: a built-in file or shell tool cannot reach a folder on
-		// another machine (the chat's device): say so instead of asking to run it
-		if (runsOnServer(toolName, toolSource)) this.setPhase(conversationId, 'device');
-
 		const refusal = runsOnServer(toolName, toolSource)
 			? await HostToolsService.refusal(toolName, this.conversationFor(conversationId))
 			: null;
 
-		if (refusal) {
-			this.setPhase(conversationId, null);
-
-			return { content: refusal, durationMs: 0, isError: true };
-		}
-
-		this.setPhase(conversationId, 'permission');
+		if (refusal) return { content: refusal, details: [], durationMs: 0, isError: true, parts: [] };
 
 		// Ask for permission before executing the tool
 		const permission = await this.gates.requestPermission(
@@ -940,9 +785,18 @@ class AgenticStore {
 		// Streaming tools (currently only exec_shell_command): mark
 		// the session so the matching renderer can switch to live mode.
 		this.updateSession(conversationId, { executingToolCallId: toolCall.id });
-		this.setPhase(conversationId, 'tool');
 
 		try {
+			// llama-cpp-integrations: keep the previous version of a file this call is about to
+			// change, so file_restore can undo it
+			if (permission !== ToolPermissionDecision.DENY && toolSource === ToolSource.SERVER) {
+				await backupBeforeEdit(
+					toolName,
+					parseToolArguments(toolCall.function.arguments),
+					{ cwd: conversationsStore.conversations.find((c) => c.id === conversationId)?.cwd, signal: context.signal }
+				);
+			}
+
 			execution =
 				permission === ToolPermissionDecision.DENY
 					? { content: 'Tool execution was denied by the user.', isError: true }
@@ -962,7 +816,6 @@ class AgenticStore {
 			};
 		} finally {
 			this.updateSession(conversationId, { executingToolCallId: null });
-			this.setPhase(conversationId, null);
 		}
 
 		const durationMs = performance.now() - toolStartTime;
@@ -1015,7 +868,7 @@ class AgenticStore {
 			attachmentIndex += 1;
 			const name = this.buildAttachmentName(mimeType, attachmentIndex);
 
-			if (mimeType.startsWith(MIME_TYPE_PREFIXES.IMAGE)) {
+			if (mimeType.startsWith(MimeTypePrefix.IMAGE)) {
 				attachments.push({ base64Url: trimmedLine, name, type: AttachmentType.IMAGE });
 
 				return `[Attachment saved: ${name}]`;
@@ -1048,14 +901,27 @@ class AgenticStore {
 			stream: ({ messages, signal, tools }) => {
 				const events = createAsyncQueue<InferenceEvent>();
 
+				// a response the server stopped at the end of the context did not fit: no answer
+				let reachedContextEnd = false;
+
 				ChatService.sendMessage(
 					messages as ApiChatMessageData[],
 					{
 						...options,
 						onChunk: (chunk: string) =>
 							events.push({ delta: chunk, type: InferenceEventType.TEXT }),
-						onComplete: () => {
-							/* Completion handled after sendMessage resolves */
+						onComplete: (
+							_content: string,
+							_reasoning?: string,
+							timings?: ChatMessageTimings,
+							_toolCalls?: string,
+							finishReason?: string
+						) => {
+							if (!finishReason) return;
+
+							events.push({ reason: finishReason, type: InferenceEventType.FINISH });
+							reachedContextEnd =
+								finishReason === COMPACTION.FINISH_CUT && fillsContext(timings, options.model);
 						},
 						onCompletionId: (id: string) =>
 							events.push({ id, type: InferenceEventType.COMPLETION_ID }),
@@ -1083,8 +949,11 @@ class AgenticStore {
 					conversationId,
 					signal
 				).then(
-					() => events.close(),
-					(error: unknown) => events.fail(error)
+					() =>
+						reachedContextEnd
+							? events.fail(new ContextOverflowError(COMPACTION.CONTEXT_END_ERROR))
+							: events.close(),
+					(error: unknown) => events.fail(asContextOverflow(error))
 				);
 
 				return events;
@@ -1092,41 +961,41 @@ class AgenticStore {
 		};
 	}
 
-	/** llama-cpp-integrations: the chat a tool call belongs to, for its device. */
-	private conversationFor(conversationId: string): HostToolsChat | null {
-		const active = conversationsStore.activeConversation;
+	/**
+	 * Run the `flow` hooks of the extensions and collect what they want run
+	 * when the flow ends. A hook that throws is skipped.
+	 */
+	private startFlowHooks(conversationId: string): Array<() => void | Promise<void>> {
+		const cleanups: Array<() => void | Promise<void>> = [];
 
-		if (active?.id === conversationId) return active;
+		for (const hook of extensions.contributions('flow')) {
+			try {
+				const cleanup = hook({ conversationId });
 
-		return conversationsStore.conversations?.find((c) => c.id === conversationId) ?? null;
-	}
+				if (cleanup) cleanups.push(cleanup);
+			} catch (err) {
+				console.warn('[AgenticStore] A flow hook failed:', err);
+			}
+		}
 
-	private setPhase(conversationId: string, phase: AgenticPhase | null): void {
-		this.updateSession(conversationId, { phase, phaseSince: phase ? Date.now() : null });
-	}
-
-	private parseToolArguments(args: string | Record<string, unknown>): Record<string, unknown> {
-		if (typeof args === 'object') return args;
-
-		const trimmed = args.trim();
-
-		if (trimmed === '') return {};
-
-		return JSON.parse(trimmed) as Record<string, unknown>;
+		return cleanups;
 	}
 
 	/**
 	 * The tools a flow under this policy offers the model, none when agentic
 	 * is off. Server tools are fetched first: a disabled /tools endpoint stays
 	 * disabled for the life of the server, so the tools panel is the only
-	 * place that probes it again. Every settings-enabled MCP server is
-	 * initialized, and the collection filters by the policy, so switching
-	 * policies never re-initializes connections; a caller without a policy
-	 * falls back to the global defaults.
+	 * place that probes it again. The providers get their tools ready next,
+	 * and the collection filters by the policy, so switching policies never
+	 * makes a provider start over; a caller without a policy falls back to
+	 * the global defaults.
 	 */
 	private async toolsFor(toolPolicy?: AgenticToolPolicy): Promise<OpenAIToolDefinition[]> {
+		// a message sent right after the app opened still gets the extensions' tools and flow hooks
+		await extensions.settled;
+
 		if (
-			toolsStore.serverTools.length === 0 &&
+			!toolsStore.hasServerTools &&
 			!toolsStore.loading &&
 			!toolsStore.isToolsEndpointUnreachable
 		) {
@@ -1140,13 +1009,7 @@ class AgenticStore {
 			toolPolicy?.disabledToolCategories ?? toolsStore.disabledToolCategories
 		);
 
-		if (conversationsStore.preferences.policyEnabledServerIds().length > 0) {
-			const initialized = await mcpStore.ensureInitialized();
-
-			if (!initialized) {
-				console.log('[AgenticStore] MCP not initialized');
-			}
-		}
+		for (const provider of toolsStore.providers) await provider.prepare?.();
 
 		return toolsStore.getEnabledToolsForLLM(disabledTools, disabledToolCategories);
 	}

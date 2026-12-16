@@ -47,7 +47,7 @@ export function planProfile(profile: ProfileName): ToolPolicy {
 		case 'chat':
 			return { disabledToolCategories: ['server', 'mcp', 'custom'], disabledTools: [] };
 		case 'off':
-			return { disabledToolCategories: ['server', 'browser', 'mcp', 'custom'], disabledTools: [] };
+			return { disabledToolCategories: ['server', 'browser', 'mcp', 'custom', 'panel'], disabledTools: [] };
 	}
 }
 

@@ -5,7 +5,8 @@
 
 import { MessageRole } from '#lib/enums/index.ts';
 import { DatabaseService } from '#lib/services/database.service.ts';
-import { conversationsStore, modelsStore, permissionModeStore } from '#lib/stores/index.ts';
+import { ToolPermissionMode } from '#lib/enums/index.ts';
+import { conversationsStore, modelsStore, permissionsStore } from '#lib/stores/index.ts';
 import type { Project } from './types';
 
 /** Instructions first, then memories, in the order the model should read them. */
@@ -65,7 +66,10 @@ export async function startChatInProject(project: Project): Promise<AppliedProje
 	const applied: string[] = [];
 
 	if (project.permissionMode) {
-		permissionModeStore.setMode(project.permissionMode);
+		// the group's older modes map onto the app's: Manual asks every time, the others ask unless allowed
+		permissionsStore.setMode(
+			project.permissionMode === 'manual' ? ToolPermissionMode.ASK : ToolPermissionMode.AUTO
+		);
 		applied.push(`permission mode ${project.permissionMode}`);
 	}
 
@@ -107,7 +111,10 @@ export async function applyProjectToCurrentChat(project: Project): Promise<Appli
 	const applied: string[] = [];
 
 	if (project.permissionMode) {
-		permissionModeStore.setMode(project.permissionMode);
+		// the group's older modes map onto the app's: Manual asks every time, the others ask unless allowed
+		permissionsStore.setMode(
+			project.permissionMode === 'manual' ? ToolPermissionMode.ASK : ToolPermissionMode.AUTO
+		);
 		applied.push(`permission mode ${project.permissionMode}`);
 	}
 

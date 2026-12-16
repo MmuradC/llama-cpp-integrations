@@ -41,7 +41,7 @@
 
 		if (call) return call.name === PLAN_TOOL_NAME ? '' : call.summary;
 
-		const streaming = agenticStore.getStreamingToolCall(convId);
+		const streaming = agenticStore.getSession(convId).streamingToolCall;
 
 		if (!streaming || streaming.name === PLAN_TOOL_NAME) return '';
 
@@ -56,7 +56,7 @@
 	const activity = $derived.by(() => {
 		if (!running || !convId) return '';
 
-		const tool = agenticStore.getStreamingToolCall(convId)?.name;
+		const tool = agenticStore.getSession(convId).streamingToolCall?.name;
 
 		if (tool) return `Running ${tool}`;
 

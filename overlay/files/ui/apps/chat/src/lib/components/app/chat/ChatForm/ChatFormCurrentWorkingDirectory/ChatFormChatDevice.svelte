@@ -5,10 +5,11 @@
 	 * The value is a label: tools still run on the panel host. It makes the cwd message in the transcript say where the path lives.
 	 */
 	import { Server, X } from '@lucide/svelte';
+	import { buttonVariants } from '@ggml-org/llama-ui/ui/button';
 	import { ActionIcon } from '#lib/components/app/actions/index.ts';
 	import * as Popover from '@ggml-org/llama-ui/ui/popover';
 	import * as Tooltip from '@ggml-org/llama-ui/ui/tooltip';
-	import { DEFAULT_MOBILE_BREAKPOINT } from '#lib/constants/index.ts';
+	import { CHAT_FORM_CONTROL_TEXT_CLASS, DEFAULT_MOBILE_BREAKPOINT } from '#lib/constants/index.ts';
 	import { KeyboardKey } from '#lib/enums/index.ts';
 	import { conversationsStore } from '#lib/stores/index.ts';
 	import {
@@ -199,10 +200,11 @@
 	const showTooltip = $derived(innerWidth > DEFAULT_MOBILE_BREAKPOINT);
 </script>
 
-{#if current}
+<!-- always shown, like the working directory beside it: "Set the device" until one is chosen -->
 <button
 	class={[
-		'justify-self-start flex min-w-0 w-auto items-center gap-1 mt-1.5 py-1 px-2 backdrop-blur-2xl rounded-md',
+		buttonVariants({ class: CHAT_FORM_CONTROL_TEXT_CLASS, size: 'xs', variant: 'ghost' }),
+		'min-w-0 justify-self-start',
 		className
 	]}
 	{disabled}
@@ -211,10 +213,10 @@
 >
 	<span
 		class:text-foreground={current}
-		class="text-muted-foreground inline-flex items-center gap-1 text-caption group"
+		class="text-muted-foreground inline-flex items-center gap-1.5 group"
 	>
-		<div class="flex min-w-0 items-center gap-1 cursor-pointer">
-			<Server class="w-3.5 h-3.5" />
+		<div class="flex min-w-0 items-center gap-1.5 cursor-pointer">
+			<Server class="size-icon-sm" />
 
 			{#if showTooltip && tooltipText}
 				<Tooltip.Root>
@@ -251,7 +253,6 @@
 		{/if}
 	</span>
 </button>
-{/if}
 
 <Popover.Root onOpenChange={handleOpenChange} {open}>
 	<Popover.Trigger

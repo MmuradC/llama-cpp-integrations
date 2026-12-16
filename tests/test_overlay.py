@@ -70,7 +70,7 @@ class ManifestTests(unittest.TestCase):
 
     def test_schema_and_unique_targets(self) -> None:
         self.assertEqual(self.manifest["base"]["commit"],
-                         "1579b02545274244eb159d204218d8dfab37baf0")
+                         "7b923e60af99239b876f33c192b736623ab573cf")
         targets = [e["target"] for e in self.entries]
         self.assertEqual(len(targets), len(set(targets)), "duplicate target")
         for entry in self.entries:

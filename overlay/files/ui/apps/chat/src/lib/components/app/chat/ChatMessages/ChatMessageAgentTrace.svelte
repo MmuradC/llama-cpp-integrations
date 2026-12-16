@@ -61,11 +61,7 @@
 	// keyed by the flat index of the group's first call
 	let groupExpandedStates: Record<number, boolean> = $state({});
 
-	const showThoughtInProgress = $derived(Boolean(settingsStore.config.showThoughtInProgress));
-	const showToolCallInProgress = $derived(Boolean(settingsStore.config.showToolCallInProgress));
-	const alwaysShowToolCallContent = $derived(
-		Boolean(settingsStore.config.alwaysShowToolCallContent)
-	);
+	const showWorkInProgress = $derived(Boolean(settingsStore.config.showWorkInProgress));
 	const showMessageStats = $derived(Boolean(settingsStore.config.showMessageStats));
 	const showAgenticTurnStats = $derived(
 		showMessageStats && Boolean(settingsStore.config.showAgenticTurnStats)
@@ -271,10 +267,8 @@
 		if (inOpenGroup && isExecutingCall(section)) return true;
 
 		return isSectionExpandedByDefault(section, {
-			alwaysShowToolCallContent,
 			executingToolCallId: currentlyExecutingToolCallId,
-			showThoughtInProgress,
-			showToolCallInProgress
+			showWorkInProgress
 		});
 	}
 
@@ -289,12 +283,10 @@
 
 		if (state !== undefined) return state;
 
-		if (alwaysShowToolCallContent) return true;
-
-		// with "Show tool call in progress" the latest group stays open for the
+		// with "Show work in progress" the latest group stays open for the
 		// whole reply, so calls are seen as they happen, and folds into its
 		// summary once the reply is done
-		return showToolCallInProgress && isStreaming && indices.includes(lastToolIndex);
+		return showWorkInProgress && isStreaming && indices.includes(lastToolIndex);
 	}
 
 	function toggleGroupExpanded(indices: number[]) {
@@ -402,7 +394,6 @@
 			command={pendingCommand}
 			onDecision={handlePermission}
 			serverLabel={visiblePermission.serverLabel}
-			strict={visiblePermission.strict}
 			toolName={visiblePermission.toolName}
 		/>
 	{/if}

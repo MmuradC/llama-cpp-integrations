@@ -1,10 +1,10 @@
 {
   "package": "llama-cpp-integrations",
-  "package_version": "0.1.1",
+  "package_version": "0.2.0",
   "base": {
     "repo": "https://github.com/ggml-org/llama.cpp",
-    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
-    "tag": "v1.1.1",
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "tag": "v1.2.0",
     "note": "full-file overlay; per-file hashes are the compatibility gate"
   },
   "modules": {
@@ -35,18 +35,17 @@
       "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessageToolCall/ChatMessageToolCallLine.svelte",
       "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte",
       "ui/apps/chat/src/lib/components/app/chat/ChatMessages/LazyChatMessage.svelte",
-      "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte",
       "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreen.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte",
       "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenPlan.svelte",
       "ui/apps/chat/src/lib/components/app/chat/TypedText.svelte",
       "ui/apps/chat/src/lib/components/app/models/ModelsManager/utils.ts",
       "ui/apps/chat/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsRow.svelte",
-      "ui/apps/chat/src/lib/enums/chat.enums.ts",
+      "ui/apps/chat/src/lib/enums/tools.enums.ts",
       "ui/apps/chat/src/lib/hooks/use-chat-form-pickers.svelte.ts",
       "ui/apps/chat/src/lib/services/client-tools.service.ts",
       "ui/apps/chat/src/lib/services/host-tools.service.ts",
       "ui/apps/chat/src/lib/services/memory.service.ts",
-      "ui/apps/chat/src/lib/services/migration.service.ts",
       "ui/apps/chat/src/lib/services/skills.service.ts",
       "ui/apps/chat/src/lib/stores/chat/index.svelte.ts",
       "ui/apps/chat/src/lib/stores/conversations/index.svelte.ts",
@@ -61,14 +60,12 @@
       "ui/apps/chat/src/lib/types/chat.d.ts",
       "ui/apps/chat/src/lib/types/models.d.ts",
       "ui/apps/chat/src/lib/utils/agentic.ts",
-      "ui/apps/chat/src/lib/utils/chat-commands.ts",
       "ui/apps/chat/src/lib/utils/chat-delete.ts",
       "ui/apps/chat/src/lib/utils/chat-media.ts",
       "ui/apps/chat/src/lib/utils/chat-work.ts",
       "ui/apps/chat/src/lib/utils/client-tools.ts",
       "ui/apps/chat/src/lib/utils/host-tools.ts",
       "ui/apps/chat/src/lib/utils/loop-phase.ts",
-      "ui/apps/chat/src/lib/utils/mcp-fetch.ts",
       "ui/apps/chat/src/lib/utils/memory-context.ts",
       "ui/apps/chat/src/lib/utils/notify.ts",
       "ui/apps/chat/src/lib/utils/reasoning-turns.ts",
@@ -79,20 +76,17 @@
       "ui/apps/chat/src/lib/utils/tool-name-suggest.ts",
       "ui/apps/chat/src/routes/+layout.svelte",
       "ui/apps/chat/src/virtual-mcp-panel.d.ts",
-      "ui/apps/chat/tests/unit/agentic-phase.test.ts",
       "ui/apps/chat/tests/unit/backup-timeout.test.ts",
       "ui/apps/chat/tests/unit/chat-delete.test.ts",
       "ui/apps/chat/tests/unit/chat-media.test.ts",
       "ui/apps/chat/tests/unit/chat-work.test.ts",
       "ui/apps/chat/tests/unit/host-tools.test.ts",
       "ui/apps/chat/tests/unit/loop-phase.test.ts",
-      "ui/apps/chat/tests/unit/mcp-fetch.test.ts",
       "ui/apps/chat/tests/unit/memory-context.test.ts",
       "ui/apps/chat/tests/unit/message-deletion.test.ts",
       "ui/apps/chat/tests/unit/model-auto-pick-remote.test.ts",
       "ui/apps/chat/tests/unit/model-props-retry.test.ts",
       "ui/apps/chat/tests/unit/notify.test.ts",
-      "ui/apps/chat/tests/unit/permission-gates.test.ts",
       "ui/apps/chat/tests/unit/plan.test.ts",
       "ui/apps/chat/tests/unit/reasoning-turns.test.ts",
       "ui/apps/chat/tests/unit/side-sections-store.test.ts",
@@ -107,20 +101,6 @@
       "ui/apps/chat/tsconfig.json",
       "ui/apps/chat/vite.config.ts"
     ],
-    "permission-modes": [
-      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionPermissionMode.svelte",
-      "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte",
-      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte",
-      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardQuestion.svelte",
-      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageAgentTrace.svelte",
-      "ui/apps/chat/src/lib/components/app/chat/index.ts",
-      "ui/apps/chat/src/lib/constants/agentic.constants.ts",
-      "ui/apps/chat/src/lib/stores/agentic/gates.svelte.ts",
-      "ui/apps/chat/src/lib/stores/index.ts",
-      "ui/apps/chat/src/lib/stores/init.ts",
-      "ui/apps/chat/src/lib/stores/permission-mode.svelte.ts",
-      "ui/apps/chat/src/lib/types/agentic.d.ts"
-    ],
     "side-sections": [
       "ui/apps/chat/src/lib/components/app/chat/ChatGutters/ChatGutters.svelte",
       "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterMedia.svelte",
@@ -128,30 +108,18 @@
       "ui/apps/chat/src/lib/components/app/chat/ChatGutters/GutterWork.svelte",
       "ui/apps/chat/src/lib/components/app/chat/ChatGutters/SideSectionCard.svelte"
     ],
+    "permission-modes": [
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardQuestion.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageAgentTrace.svelte",
+      "ui/apps/chat/src/lib/components/app/chat/index.ts",
+      "ui/apps/chat/src/lib/stores/agentic/gates.svelte.ts",
+      "ui/apps/chat/src/lib/stores/init.ts",
+      "ui/apps/chat/src/lib/types/agentic.d.ts"
+    ],
     "tabs-sidebar": [
       "ui/apps/chat/src/lib/components/app/chat/ChatTabs/ChatTabsItem.svelte",
       "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte",
       "ui/apps/chat/src/lib/stores/tabs.svelte.ts"
-    ],
-    "settings": [
-      "ui/apps/chat/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte"
-    ],
-    "incognito": [
-      "ui/apps/chat/src/lib/services/database.service.ts",
-      "ui/apps/chat/src/lib/services/incognito-memory.ts",
-      "ui/apps/chat/src/lib/stores/incognito-chat.svelte.ts",
-      "ui/apps/chat/tests/unit/incognito-memory.test.ts"
-    ],
-    "mcp-transport": [
-      "ui/apps/chat/src/lib/services/mcp.service.ts",
-      "ui/apps/chat/src/lib/stores/mcp/index.svelte.ts",
-      "ui/apps/chat/src/lib/types/mcp.d.ts"
-    ],
-    "tool-budget": [
-      "ui/apps/chat/src/lib/stores/tools.svelte.ts"
-    ],
-    "panel-command-runtime": [
-      "ui/apps/chat/src/lib/utils/panel-command-runtime.ts"
     ],
     "panel-sections": [
       "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationGroupSection.svelte",
@@ -168,6 +136,18 @@
       "ui/apps/chat/src/routes/rag-collections/+page.svelte",
       "ui/apps/chat/src/routes/rag/+page.svelte",
       "ui/apps/chat/src/routes/zai/+page.svelte"
+    ],
+    "incognito": [
+      "ui/apps/chat/src/lib/services/database.service.ts",
+      "ui/apps/chat/src/lib/services/incognito-memory.ts",
+      "ui/apps/chat/src/lib/stores/incognito-chat.svelte.ts",
+      "ui/apps/chat/tests/unit/incognito-memory.test.ts"
+    ],
+    "tool-budget": [
+      "ui/apps/chat/src/lib/stores/tools.svelte.ts"
+    ],
+    "panel-command-runtime": [
+      "ui/apps/chat/src/lib/utils/panel-command-runtime.ts"
     ]
   },
   "files": [
@@ -192,56 +172,56 @@
       "target": "tools/server/server-models-sched.cpp",
       "mode": "replace",
       "text": true,
-      "base_sha256": "b786ea0917ec1d9578c273b6f3930cf9ba90865be7878c18d6337d2f1cfdd54a",
-      "result_sha256": "0c05075732648dbb2cfd4ae33b0b7bf8b5226c008a21febc98940da4210a3a27"
+      "base_sha256": "eb8e5f0961ec7e6b6a33942e1a89654f68e20c39e6f4f070c5c0fd2dd8f7a1a4",
+      "result_sha256": "31801e0a01350aaee1b68a2fcfda8024c2b97678e851d16bae68d281baccad79"
     },
     {
       "module": "server-model-hooks",
       "target": "tools/server/server-models.cpp",
       "mode": "replace",
       "text": true,
-      "base_sha256": "b031c76b9b899bc532f2896011694bbf8b1a48950fbc0bcf1be4ac37f999036e",
-      "result_sha256": "ce5321f575235a4716e87e6959111b73ba5519d2efae9136b93884ae8f33beaa"
+      "base_sha256": "2a825e8b3a458ee670216203feb712531a275e06d7e61f8014f130e98454eea3",
+      "result_sha256": "7277a76f4cc52201fd2e0d56fbb777fe2c6dc7fb4d5ab2c990a6e88a84641a70"
     },
     {
       "module": "server-model-hooks",
       "target": "tools/server/server-models.h",
       "mode": "replace",
       "text": true,
-      "base_sha256": "35bac534386e87896eb574f1d1c89a749a78f9be4109bcb697ab68f5f0985cea",
-      "result_sha256": "3b069d26a43f3d4c3980f872062fb830ff3072c64fff34811b5799419a17d788"
+      "base_sha256": "aa1f99502eb8805f48a4926bf8e50c10328e6c519230a8f57b1b449d9a9b52b7",
+      "result_sha256": "5e4785e1e98789b9181db2cde8e6d2696ba2cdc346eadd72345f7f7b43b31edd"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/app.css",
       "mode": "replace",
       "text": true,
-      "base_sha256": "ae37118fa3d3f26752006dc1c894d3042cd96f4639d2cc4f8d24ed4ee3e12aca",
-      "result_sha256": "4c2e9cadbd4cd30060646fec0c3003fb19630d1d0c2de00517122f37b39bb484"
+      "base_sha256": "25f610862dbe700d2a6f8125b24dde4702478637751981d5129c9cf5c9bd1131",
+      "result_sha256": "134ce9b09330782a2c26db8f3cb47cbd9e4d2d987e76aab3b0685469ec1855d0"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatForm.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "d9185ef1a262a65dca2cd77278e83a32df0c33e077d23aae3b57b0cd1d9eca63",
-      "result_sha256": "d73b1ab3dd14374d7001081e5dd62fc90d3e9a6f1d8f23a90cbcb16dffd28e2e"
+      "base_sha256": "5b5a15a73915789c8c6c1b8ced188bde12d4286b3c5eff0cc780a47022769d58",
+      "result_sha256": "fa5826ac9579fdc43fa3905c142979f0715ebb8a7bab9e1e967363b4b104fe9d"
     },
     {
-      "module": "permission-modes",
-      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionPermissionMode.svelte",
-      "mode": "add",
-      "text": true,
-      "base_sha256": null,
-      "result_sha256": "d5c69b7e1b9c46affd330ce80d4229cd65a39a2fd8be965699f8b3a116fb0b77"
-    },
-    {
-      "module": "permission-modes",
-      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActions.svelte",
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDrawer.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "a03690c02e30ed00794fa3f3ee8a918541093388569c233f3cc8fde9787b1560",
-      "result_sha256": "743530ea26f6df9c65a3f3b29fb253a4963871aa251335c76d8e29696f049a1b"
+      "base_sha256": "580e156ebcac77fe67ceea9c5e004f461dce0334a0ada73ce135daabe870ca03",
+      "result_sha256": "74925992634985d933abdec755b184f0e348e5fb07dfa680cb73be8904b88ee1"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDropdown.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "4182e3f58b98e4db8a6b44753656013284e5d74cd048981b0fd96e612176f43c",
+      "result_sha256": "045527ca609b4214b35889c038790fa3465be107928c317ace29450bf0b419bb"
     },
     {
       "module": "panel-shell",
@@ -249,15 +229,15 @@
       "mode": "add",
       "text": true,
       "base_sha256": null,
-      "result_sha256": "bf9c56f2c86eea9ab9c63bc8ef2d4e8ea61c895541def13ff1d7056f2775cbbf"
+      "result_sha256": "328c5fa49887204e3572fab7e69da122542f80fffbb3bcac1e54b71592f57d83"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormCurrentWorkingDirectory/ChatFormCurrentWorkingDirectory.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "e21f736eb7488fd88d2859938e8196558d2601a2469869e8dd1ad2302c41e4ba",
-      "result_sha256": "7c687194ed5b3438c7ad51f21442aa07f838f07f5d79325efb92fb4d3a4475ef"
+      "base_sha256": "d6f7d566271ee56820b575a6966669554973f8f3bfdf0a797ab93447a39f4679",
+      "result_sha256": "0fb5e4806743757f16cede7d643fd1cf761f42a8e613145c53a4a9656e9dd7b8"
     },
     {
       "module": "panel-shell",
@@ -281,7 +261,7 @@
       "mode": "add",
       "text": true,
       "base_sha256": null,
-      "result_sha256": "37c4be8e788bbbfdc1061f47485ced2287f93697a820f34af2b4d9016752a945"
+      "result_sha256": "9decf9f6d6e314f44ada37fa767e59c610e3dbf7433cf49dd04f8ad5d1c79d72"
     },
     {
       "module": "side-sections",
@@ -333,14 +313,6 @@
     },
     {
       "module": "permission-modes",
-      "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardPermissionRequest.svelte",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "da9628f4b765cba1a8a5120980b06e33731a32e493455111fb0a91332bd885e3",
-      "result_sha256": "1e142161afb7d173212f5ff312c1beaef553ffbf1675e492c5aec4809e525ba5"
-    },
-    {
-      "module": "permission-modes",
       "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageActions/ChatMessageActionCard/ChatMessageActionCardQuestion.svelte",
       "mode": "add",
       "text": true,
@@ -352,16 +324,16 @@
       "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageAgentTrace.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "72947dbf1b91b4dee4b5bade054bd30ce7e939132cd6a442efd04fe56954b126",
-      "result_sha256": "3948e6e31e2449ea3fe1ea3d8edbe9057b868be7456eb291831825233bf5d983"
+      "base_sha256": "00ac6ac893d03db6f211455b794fa36833528cb47460851d1cd99f03c4918c6e",
+      "result_sha256": "d02506957aaec3827e7fd7015b07d28a12c466dfdf1c656fe7e6c084316d6cdc"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/components/app/chat/ChatMessages/ChatMessageReasoningBlock.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "e2976be2c3c5c04d72514663c3dff7c22b1d385d4e91e515bdec09af0774c291",
-      "result_sha256": "609b2967839321a678278f2b0c24389527434d199c9f970fed6909afa12d08c5"
+      "base_sha256": "828f015a0cccd33b05e44e4c72e754d14da989ee2c81f2df3aa42f59c0ec337d",
+      "result_sha256": "ffd4925c588085ea8baa3010eeaedebadb3edea860b511d0c6d22d9b9fd66379"
     },
     {
       "module": "panel-shell",
@@ -373,19 +345,19 @@
     },
     {
       "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "08d644ef17e090f57fedd64f2296553221bc40ce375f6aa3f004fd814485b771",
-      "result_sha256": "b04ba5894e472b295807a5556147fc568501567657d97e886d7bd6d8e1068fb7"
-    },
-    {
-      "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreen.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "14744577097ecdafb0ea14e497e008a7e71918ccf384fca4d539dcf57defe6b8",
-      "result_sha256": "de97c252a45f7610ee279c6fb9a53b04b0091dd0b074e0355a5e91d18cb2ceeb"
+      "base_sha256": "569a1678b22ef5143fc0fd41039793b7c3ccdef41264b506bf122881e0169146",
+      "result_sha256": "b4b1ff97681d966d32452014f225d96702823c15acf1d61b1888f27c46d16372"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/chat/ChatScreen/ChatScreenGreeting.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "76b7c6c18fdb6881cab382254c8ba2b39a4cadbe4f02ed35f8bc6f684959a7c5",
+      "result_sha256": "7fec9fbadddbacf5a7013df6187e4ab78219ac7b919301f000d24ba3177b3e5d"
     },
     {
       "module": "panel-shell",
@@ -393,7 +365,7 @@
       "mode": "add",
       "text": true,
       "base_sha256": null,
-      "result_sha256": "ce9f5ad740c1ed6d1c15f674b3e469002ff6c7e87b2fecaafca66b4db0b2470c"
+      "result_sha256": "c928cdb41f6e7a3bd753aa7f44c284300106e54849d226aace301bd9d30fe0ea"
     },
     {
       "module": "tabs-sidebar",
@@ -416,64 +388,64 @@
       "target": "ui/apps/chat/src/lib/components/app/chat/index.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "f4a5cab39fe06ccfe82b82f68248cdbb19b5b479cf055c19e05000823e597663",
-      "result_sha256": "253649e83336f4c21548092f8bbcb083e1779de719bc332711707d284debb972"
+      "base_sha256": "5e6a666aaf77b41ea9f7da95890e3c12135bccd9d10ae3614487391cca831695",
+      "result_sha256": "ec7b18b6c19c0a0dc70f954559b6605decb5311b2cb576cc26d9f11059c0d116"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/components/app/models/ModelsManager/utils.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "20a08ccc93806a53cd13daa87a726ee9b033a92417c84393fe4bca38eb8aec08",
-      "result_sha256": "4b90d6269b3044801c37bc023e848d4107f8dbc6ffd061d829d4922a04757bd2"
+      "base_sha256": "9e36c56997c9c472dde342839a603cd998208142a4e1892bdabc754a97f45b73",
+      "result_sha256": "98a43cb15cf3a017e472b7398e12fc40e949b729643fe27001e9e6d8c106ea9d"
+    },
+    {
+      "module": "panel-shell",
+      "target": "ui/apps/chat/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsRow.svelte",
+      "mode": "replace",
+      "text": true,
+      "base_sha256": "23b87d41ad9b449f8c9c1056c62ec2f10aa0becf67f4a8b60f4888f272b4f065",
+      "result_sha256": "23b87d41ad9b449f8c9c1056c62ec2f10aa0becf67f4a8b60f4888f272b4f065"
     },
     {
       "module": "tabs-sidebar",
       "target": "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigation.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "dda7d7f43a558d656fdab2ab237f795806961effdc920a607df16a1a52e56bce",
-      "result_sha256": "cb9be532d66630d4c82722e8897156a61ed336ad6038774ba3dcf7a2ac1cc7dc"
+      "base_sha256": "ec36444dee2b4deb4959b46dc5cbfeac74f90b98875c251c8b0be5fb75f04aae",
+      "result_sha256": "deb053fd24e22889ceb0c7275b3275bf08ab4dc065fb2a834acda853e12c2b2e"
     },
     {
-      "module": "settings",
-      "target": "ui/apps/chat/src/lib/components/app/settings/SettingsChat/SettingsChat.svelte",
+      "module": "panel-sections",
+      "target": "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationGroupSection.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "6ea7f529d7f66c0c46cd6764d4294c7071ca393c79991411cd7317f95c348d8d",
-      "result_sha256": "a9fd183916419219f806fb6bb52743071531bc1e87282cbe68a37600b12be32e"
-    },
-    {
-      "module": "permission-modes",
-      "target": "ui/apps/chat/src/lib/constants/agentic.constants.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "ba92e532889bb7e25c12795d5abecbd467ea41950ec76d5cc5430cff06f5501d",
-      "result_sha256": "fa04829f1a17ed25cbdc9d2d4645afc14988c6813b1dddab0a0d902df9fe585b"
+      "base_sha256": "c1157dca656486f0408c1754ab3c86009ae1a8babd1e68efd862024267d63559",
+      "result_sha256": "69a3b20c8bb943f5c68aae01136bed6fccabff4145969b8aff3d6b74672682a2"
     },
     {
       "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/enums/chat.enums.ts",
+      "target": "ui/apps/chat/src/lib/enums/tools.enums.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "0a63203ef8da1b365a38efc1698e71666ae546ad6e0469e6015a135e5f1e8b4d",
-      "result_sha256": "cdd79bda3e1b471abc1048c7a751293a16c76b208f210f4ebee27415c22472da"
+      "base_sha256": "d4a1a3071b53e9de10eb8e5bf9cd55a69a722b5c6a432c38cb0d7cdbb3e41e1a",
+      "result_sha256": "d7c340940a2e51eb9b7dff896599c5c86672923b09ca79d8a3489493b150deb8"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/hooks/use-chat-form-pickers.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "801ae72451cb202e6dffa12d8f1327adbcd62f77433cb8e3151c6983687ff7e8",
-      "result_sha256": "c52f8788ca74e838111bfa1c0c3f8eeb7eb6b5da117ad3b859cb9382a1d7a270"
+      "base_sha256": "b4fa8dcc1bad6f0fe29171bbfefb65257703f456c8788430dd271790ca4dd617",
+      "result_sha256": "1299ebb91608cd7c5e6d41d6e5d62a18fbafb609579031db55842749ba261541"
     },
     {
       "module": "client-tools",
       "target": "ui/apps/chat/src/lib/services/chat.service.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "9d2f5f5a961094ae3e789f6a6f600fcbfea4a31432a4c635f929aebf8d9cd73a",
-      "result_sha256": "5afbd7c162068c785873d54a9e8b3d807785a1d39d51ba7f0799e5065c7351f3"
+      "base_sha256": "cd59c39ba63da96487f20608e4370cc241d95e7829763e5ed0d14ac0d8260aa5",
+      "result_sha256": "f9bb4680f457e0c8d6e6df7672b4cee1bfacc2921dea82a9f3bd982d2ec7dd50"
     },
     {
       "module": "panel-shell",
@@ -488,8 +460,8 @@
       "target": "ui/apps/chat/src/lib/services/database.service.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "0a81d7c4cbb432a46894cace80f0cfdb56e009d446739be81237c49082bb04fe",
-      "result_sha256": "4fa44769f768d659de6bf615438b1e2ca745fcce626e546ce3de6356494df226"
+      "base_sha256": "876cc5759184c30c26a39b10aed42d9675e536878bb1e1e90ab69aaf0c11e5d1",
+      "result_sha256": "1f77083125778e284dd67b294049c980e5e62d846c4433b9d5a15879242a57bc"
     },
     {
       "module": "panel-shell",
@@ -508,28 +480,12 @@
       "result_sha256": "a6689201da0903ed93912fb00b1e2c257608a6a6f572741b8f1b31daa60999c6"
     },
     {
-      "module": "mcp-transport",
-      "target": "ui/apps/chat/src/lib/services/mcp.service.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "42f57b45667dc403de8215ab7aaca6ab84e56f94b628e3a9684033d81721199a",
-      "result_sha256": "433415cabb7896c579b4f274e5719fd7c8ed0b54978f16f282a50f326bdee6d7"
-    },
-    {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/services/memory.service.ts",
       "mode": "add",
       "text": true,
       "base_sha256": null,
       "result_sha256": "e96516440d2f7615167708249360f9d7b0c9387e54e78e9c591e83a8e00fe7f7"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/services/migration.service.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "0eeb4d468a85eff69ec78ec58f5c169568c3095e5241b92cff0b1233488ee903",
-      "result_sha256": "5bdf12241216093d6b322999ef12df70aaf7d6200ce6c5d45650a29e1a161575"
     },
     {
       "module": "panel-shell",
@@ -544,32 +500,32 @@
       "target": "ui/apps/chat/src/lib/stores/agentic/gates.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "0ba47227d87562eaa322f993fefad46d2197323b360f1912900015171bfbed8e",
-      "result_sha256": "3044ed297bf08d9d77640cf8fcfe0f0f5826c41ff9e6264e6b5a61b80560d7b4"
+      "base_sha256": "0b09cd2b7ae6398c0cc54f76592d9fcefa951c31752d001454ac2f095d2fb036",
+      "result_sha256": "d39ba173ab7ba843cfed32b58dbe73a8ab1e381bbfed3114b887261ca951bc1d"
     },
     {
       "module": "client-tools",
       "target": "ui/apps/chat/src/lib/stores/agentic/index.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "e3c48b056014c84ffe956b1da2426b3443f651d282f0bacaec62841dd0f84cfa",
-      "result_sha256": "d57948b878f275407da77ff7ec4770c0515928d87e6397ca53531c87646e4e9d"
+      "base_sha256": "facc780675624fca6ae7f18d7e43f297c293142e14efba2f7db34c3e1c794353",
+      "result_sha256": "c3ffec8ab6116643cff9f100fc9e58aa032c472a2b400373fb2ae78920913851"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/stores/chat/index.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "444e12de009a9dd0d293606abfa979e91458615eacd4258b515409e401a2429e",
-      "result_sha256": "5b8b1ac288036ac791b04450d3c00bb00a78c3a447db2fc7e72529d383fdd85c"
+      "base_sha256": "0fb7396242096cdcd3a04d1bb991af7978c32bd2b3498e44a2860b504f22a210",
+      "result_sha256": "35c98eb34f96780393529c73a3b64932bd0caafc04dbbb5f8465cf7fd3eb9c1e"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/stores/conversations/index.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "726eb3f225cdf45c2ff378058235051793f3de87124a1b02af7465db02cb66d8",
-      "result_sha256": "5acc831c9b16202b2ebe3943af70cd41029c6d7b215320d9b3944f2988f5a8dd"
+      "base_sha256": "5540922133ecfe829cdfb0dc87a3c0d733870533fcee7c4a487243604fe71d5f",
+      "result_sha256": "a9b87c7da16f0a6a2c777daa28d794255d7ac1db4b36a93765b0e92ec4417416"
     },
     {
       "module": "incognito",
@@ -581,27 +537,11 @@
     },
     {
       "module": "permission-modes",
-      "target": "ui/apps/chat/src/lib/stores/index.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "f30333e23499afe563ce5320faa36a7a7d57e1fd2153217f8f624b9a3cb44843",
-      "result_sha256": "258c6b3da22f63573f5b46ea3f021652c669076525b1062665bf3c1d336a9730"
-    },
-    {
-      "module": "permission-modes",
       "target": "ui/apps/chat/src/lib/stores/init.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "69543b95a6f59b45444bbf48ae476b7e2ba7c04ca4be716490bfd4590573e875",
-      "result_sha256": "282c13b3180674ca7bbbe92f77d9532e850bcf9e6960df51d71b8e91a3a48662"
-    },
-    {
-      "module": "mcp-transport",
-      "target": "ui/apps/chat/src/lib/stores/mcp/index.svelte.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "652e225aeb9c34b7018876f70da13266b51b6a64367b0e8e4a24a4c05130efeb",
-      "result_sha256": "cf578769100f10d56a29e04dc93ac73b6d4a00d0e0c8016aa17f54330a3d3bde"
+      "base_sha256": "d0ea3a4e13148bf40c715567395ae67e73a3770aed6322b76bbbda8683ad6fcc",
+      "result_sha256": "0c4f303de5a261e016e13e09dc78d155d9380864e9ad3e472d357d0d2c17354f"
     },
     {
       "module": "panel-shell",
@@ -616,8 +556,8 @@
       "target": "ui/apps/chat/src/lib/stores/models/index.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "9993a73c029acc58553c19f381fcd0d15551330046ae2e8eb12f777a7d071e6a",
-      "result_sha256": "f93281f467e12f17f103276cb5e7118bce0aceecca9011a3393d4e5ac509ed60"
+      "base_sha256": "4f727d976a54098f832333c90e90d3218c0b95c1781a3312f62cb1192e4beab8",
+      "result_sha256": "0125bee3bcfcccb91fedb3b1e128c361b2517486e9c2587277a9d6085c0f1753"
     },
     {
       "module": "panel-shell",
@@ -634,14 +574,6 @@
       "text": true,
       "base_sha256": "d0248ffef8d90788fbd38b50ab20522ff9311c3fa4bf865a9d41310774af69e2",
       "result_sha256": "ac8b47f5bae1205f517c4ff9a5c04f6242f46ca5ac43c64edfee1db66ac1ee8d"
-    },
-    {
-      "module": "permission-modes",
-      "target": "ui/apps/chat/src/lib/stores/permission-mode.svelte.ts",
-      "mode": "add",
-      "text": true,
-      "base_sha256": null,
-      "result_sha256": "d67a105fdb6072d82cba30ea74d4d095e889d9466d9040f70dee764f48851b74"
     },
     {
       "module": "panel-shell",
@@ -672,16 +604,16 @@
       "target": "ui/apps/chat/src/lib/stores/tabs.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "52e976ea483115c25e139996494f3e7f3dcc345b1c5ebab0be12400bccd2a4f5",
-      "result_sha256": "28ae67a8580374595a46553a47bff5235a696b3e3f5cb9b1e0aca6828cad35d7"
+      "base_sha256": "bb2c05c7b61d96b43826d5e24c0e793b95487fd6eafd336177e46932df2e267e",
+      "result_sha256": "ed98ba3bcd5895b0e3123b679020f7a504f0e69689c9e0ad3169422aac6740ce"
     },
     {
       "module": "tool-budget",
       "target": "ui/apps/chat/src/lib/stores/tools.svelte.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "006db1c69fda4616ee27efa38f90fbc59b460107c0e56d91046749f4173b57e5",
-      "result_sha256": "6af0c564cd68301a6046bfbde62d27ef4e286330468f1dd3872bf17e13f550f7"
+      "base_sha256": "078efe5fd271fab4ceda5d9877f970e1b57c3e3bb700c727f2375dd28e2e285a",
+      "result_sha256": "078efe5fd271fab4ceda5d9877f970e1b57c3e3bb700c727f2375dd28e2e285a"
     },
     {
       "module": "panel-shell",
@@ -696,48 +628,32 @@
       "target": "ui/apps/chat/src/lib/types/agentic.d.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "89d403dcb5c2abcef1d8e5fd6a1fab80d00349b37d7f9d980bb13a4ffc9335cf",
-      "result_sha256": "21247f068378e46e60b05955f7c16a8732dbf7bb9847686f1221ee290247058d"
+      "base_sha256": "0b25c4667425d2c74f3f3239c149d3b4bbe0f29aafaf60c1a6ed9ee57b58d233",
+      "result_sha256": "0dc9b7451a6b3f767e36b3db806cd194687c4f8aa7f3754663da678cf5fd18dc"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/types/chat.d.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "2bd2b997f9b0e3f1c9afde3c706d62f5f43371160cbcbef9e73b1344d7312b60",
-      "result_sha256": "1736b3a28a68001ca65cf77ad34175dc3d31d23949f7d05cdd2c6b95cf417fe7"
-    },
-    {
-      "module": "mcp-transport",
-      "target": "ui/apps/chat/src/lib/types/mcp.d.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "6242b8f5eb93ba71312b8108dfe651f4278683e41f3872133f45c3e5498ff75a",
-      "result_sha256": "722f769f4032e41f412b5a4f17d06e188e1cfd5833328f9f29c3784374e7af81"
+      "base_sha256": "9789775be7dba835a2a67aecbec6bcdb2865d79b2e90e21605671515b7188fd6",
+      "result_sha256": "54ae7e441789bf45cf2a68e224a42a153bc19ca21f90058e3104a7908f806f1e"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/types/models.d.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "87538240bca0c62d08ed167c552a88af036e0c79534e6b2c8e517e962598b04f",
-      "result_sha256": "35b11c94827ab40ae61cce7d58dfbdbb132cfbfc0b1a887c04cf8f9e2fe0ed0a"
+      "base_sha256": "1d9abd50f6e27c1d4431cdb4278813004215c10c30d98bc21d8217e2193276cb",
+      "result_sha256": "9a43330dfc95f980811e9c69d2a81faa06b083bc6bae7287517109740cafdae3"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/lib/utils/agentic.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "9ec85778794a4a73a6d49c5883becfb141c8828fe025d154fcd3f72980d02715",
-      "result_sha256": "ce4ecbcd98388761dc09636cb0fb28b9c0fe7cbaf213df3540e48eb1dacab939"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/utils/chat-commands.ts",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "516da7400902d625b829fa9bfe48b7c1019d55c92842a8fa72f9456f9ff21b48",
-      "result_sha256": "481b43950d630832cfb8ebfc7f0dd4ba6890df6f9e78122907b5ac5646144d2a"
+      "base_sha256": "db9e39c32743c2b51635f32cb530ed7c19c75cf334abe2f5c8b3b60190869663",
+      "result_sha256": "b793b2b26d0d176539e2f476ff73b26d8af5a72b0295ee694fe62659ec18ace0"
     },
     {
       "module": "panel-shell",
@@ -786,14 +702,6 @@
       "text": true,
       "base_sha256": null,
       "result_sha256": "b276fba664fd5d34c15bbfc97509a24daac42b0759640127921fad25ab20b609"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/utils/mcp-fetch.ts",
-      "mode": "add",
-      "text": true,
-      "base_sha256": null,
-      "result_sha256": "d72845c11056b99d8d30d6c5a60b14b47c359eb71c7be34680419fb0c2929560"
     },
     {
       "module": "panel-shell",
@@ -880,16 +788,16 @@
       "target": "ui/apps/chat/src/routes/(chat)/+layout.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "19844b6a5010e4e83b3868f5ee25281ba81ff2693c81ec7b007955805e93504b",
-      "result_sha256": "655936f91cc1f27eaa7b08a5e3e4fd2b4fad07253ff11743cb13fdb729dc757d"
+      "base_sha256": "3df44d7cc51b3ca0bd8a5b7ca985805e1b7839cdb966e42b4da58ab0ef0974df",
+      "result_sha256": "86706ceae0bc0b19450670183d8a502c3fb6d41a0102f10bd5aa03683d944c65"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/src/routes/+layout.svelte",
       "mode": "replace",
       "text": true,
-      "base_sha256": "22a6139060bc26b7e9d04264cb2f452d66a8368dd191d5e09fe9bc7d6f639cdf",
-      "result_sha256": "fcbd210beba842fe3e14b1a9f053582a8dc8d0494fa9841859d14cd40710b1c4"
+      "base_sha256": "6ace7ad2b9a3b707eab68417bcc8ebf5653b8775a2c214f544ebfa851846052f",
+      "result_sha256": "63c835609340512a52ba9012d6f3aab2b183fe255139100a30c962aacc827a61"
     },
     {
       "module": "panel-sections",
@@ -1001,15 +909,7 @@
       "mode": "add",
       "text": true,
       "base_sha256": null,
-      "result_sha256": "df799b1e851dfefcc9876c29f62f2538699636fad7545c1f95fbac3bd75bface"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/tests/unit/agentic-phase.test.ts",
-      "mode": "add",
-      "text": true,
-      "base_sha256": null,
-      "result_sha256": "02b031b8cfc3ddaf562b90bc2daa7019d675c8f829ae3d82577d5e5116181b39"
+      "result_sha256": "243e632d5166fc173439500ac910822e1c91024cd1ff15c7cd850266313c7785"
     },
     {
       "module": "panel-shell",
@@ -1077,14 +977,6 @@
     },
     {
       "module": "panel-shell",
-      "target": "ui/apps/chat/tests/unit/mcp-fetch.test.ts",
-      "mode": "add",
-      "text": true,
-      "base_sha256": null,
-      "result_sha256": "69edda9d4441ad57518b2f9232e9394cf2df753088269d3e8a40d050db2c632d"
-    },
-    {
-      "module": "panel-shell",
       "target": "ui/apps/chat/tests/unit/memory-context.test.ts",
       "mode": "add",
       "text": true,
@@ -1122,14 +1014,6 @@
       "text": true,
       "base_sha256": null,
       "result_sha256": "6b657cd82f1379c3659e2d57d27f109af3d15ef8292f71eaa734d567bb0d4f78"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/tests/unit/permission-gates.test.ts",
-      "mode": "add",
-      "text": true,
-      "base_sha256": null,
-      "result_sha256": "0301a62908892a4779fadafec9356f6a969059a12218105fe956d2c4d115b7eb"
     },
     {
       "module": "panel-shell",
@@ -1224,48 +1108,16 @@
       "target": "ui/apps/chat/tsconfig.json",
       "mode": "replace",
       "text": true,
-      "base_sha256": "f3257712be01eb51799676c85ee875d1961559af35c96fd8e65777a4c7a91aad",
-      "result_sha256": "c7ee27288b639633d4e6cef4295aec1291d11ceb695cbedccdc10a8d2356e9ab"
+      "base_sha256": "37bee7577d08646207847aae43a6f6a9af39cf67be21017624554a6dafdf0ead",
+      "result_sha256": "8c05dc9ded468801478604bcf841729b196701ca3f1f98b167604be0a150433d"
     },
     {
       "module": "panel-shell",
       "target": "ui/apps/chat/vite.config.ts",
       "mode": "replace",
       "text": true,
-      "base_sha256": "1da053b82ad231d66b3e062512d7e1fc36ff02b44881fb3798cf40e0cd1d3349",
-      "result_sha256": "9cda43a589452eb3637136244a8b48c93ba306776ae4481b725461a7d05943ce"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDropdown.svelte",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "623e8f166a89349cc99d93f065c9572ffc91bbbf20fe9e06b919b46af2619ac0",
-      "result_sha256": "06a0fe531e2a0f8a2650f6c3c2f982666fb164b38724a3e3fb63d653006efc45"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionAdd/ChatFormActionAddDrawer.svelte",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "44f6b0165cad540a28ee4c56604ebd9c3448e81171f63a8d0d7861df186283d3",
-      "result_sha256": "59ac7e87c017b9fcd0c318feeba020fcc052c1bc21b2c40e1c8f5edc3cbb3d57"
-    },
-    {
-      "module": "panel-shell",
-      "target": "ui/apps/chat/src/lib/components/app/models/discover/ModelsDiscoverDetails/ModelsDiscoverDetailsDownloadOptions/ModelsDiscoverDetailsDownloadOptionsRow.svelte",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "80798e6b9343e0f1e59b05c94c8777488bf9241476f451dd991f2e98c03fadf6",
-      "result_sha256": "73005f331e3a647a905b26b6404dee2a39ba395a3b487797fa4a75595bcc3767"
-    },
-    {
-      "module": "panel-sections",
-      "target": "ui/apps/chat/src/lib/components/app/navigation/SidebarNavigation/SidebarNavigationGroupSection.svelte",
-      "mode": "replace",
-      "text": true,
-      "base_sha256": "cddc17b8a6ed9ee4d903833193e8f047ba8c3ef3c9570edbcaf528bd2f07c649",
-      "result_sha256": "3b73c1f2c9b554ef1e75678ae6fcaf9a432d7e44e74f68198d52d20122b6bd03"
+      "base_sha256": "fe9e09240c92b3f3a14ad51dda9466a00a080c5f43e52ac229da7ce412a78091",
+      "result_sha256": "0f5a617ac84e514aeba8a9c9c14b876f12bc65adb480f21d4f33df321730d947"
     }
   ],
   "removed": [
@@ -1276,6 +1128,12 @@
     "ui/apps/chat/src/routes/local/+page.svelte",
     "ui/apps/chat/src/routes/panel/models/+page.svelte",
     "panel/frontend/ModelsPage.svelte",
-    "panel/frontend/LocalModelsPage.svelte"
+    "panel/frontend/LocalModelsPage.svelte",
+    "ui/apps/chat/src/lib/components/app/chat/ChatForm/ChatFormActions/ChatFormActionPermissionMode.svelte",
+    "ui/apps/chat/src/lib/stores/permission-mode.svelte.ts",
+    "ui/apps/chat/src/lib/utils/mcp-fetch.ts",
+    "ui/apps/chat/tests/unit/agentic-phase.test.ts",
+    "ui/apps/chat/tests/unit/mcp-fetch.test.ts",
+    "ui/apps/chat/tests/unit/permission-gates.test.ts"
   ]
 }

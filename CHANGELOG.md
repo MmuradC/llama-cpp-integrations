@@ -2,6 +2,14 @@
 
 The 1.x numbers below 0.1.0 were internal builds made before the first public release.
 
+## 0.2.0: rebased on llama.cpp v1.2.0
+
+- **Rebased on llama.cpp v1.2.0** (`7b923e60`). v1.2.0 rebuilt the parts the package used to patch: the MCP client moved to its own library, tools come from extensions, and the app has its own tool permission modes. The package now adds itself as an extension (`panel/frontend/extension`): its tools (plan, memory, skills, jobs, `ask_user`, file undo) are one more tool source, and its slash commands join the chat form's `/` picker. Fewer files of llama.cpp are replaced (43, down from 51).
+- **Permission modes are llama.cpp's.** The package's Manual, Accept Edits and Auto modes, the per-chat mode store and the mirror file for the files MCP server are gone. Use llama.cpp's Always ask, Auto and Bypass. A group's saved mode maps to them (Manual to Always ask, the others to Auto); `/permissions` sets Auto or Always ask.
+- **MCP servers are llama.cpp's.** The package's own MCP client changes and the `/mcp` peek are gone; add servers in llama.cpp's settings.
+- **Settings and the greeting follow v1.2.0.** The Settings dialog saves each field as it changes, so the package's save-on-close patch is gone.
+- **Lost for now:** the phase line in Background tasks tells only "waiting for the model" and "running a tool" (it no longer knows about backups and the device check).
+
 ## 0.1.1: the release builds carry the web UI
 
 - **The ready-made builds had no web UI.** In 0.1.0 the release workflow let CMake build the UI; when that step failed, CMake only printed a warning and `llama-server` shipped without an interface (`/` answered 404). The workflow now builds the UI in its own step, which stops the job on failure, and fails the job when the binary does not embed any UI assets. The 0.1.0 archives are affected (checked on Linux; the Windows build log showed the same warning); use 0.1.1.

@@ -7,6 +7,7 @@
 	import { onMount } from 'svelte';
 	import { DialogChatAttachmentsPreview, DialogConfirmation } from '#lib/components/app/index.ts';
 	import { agenticStore, chatStore, conversationsStore } from '#lib/stores/index.ts';
+	import type { AgenticPhase } from '#lib/types/agentic.js';
 	import type { DeleteRequest } from '#lib/utils/chat-delete.ts';
 	import { reasoningPanelStore } from '#lib/stores/reasoning-panel.svelte.ts';
 	import { sideSectionsStore, type SideSectionId } from '#lib/stores/side-sections.svelte.ts';
@@ -112,7 +113,18 @@
 	);
 
 	const running = $derived(agenticStore.isRunning(convId));
-	const phase = $derived(agenticStore.getPhase(convId));
+	// what the loop is doing now, read from the loop's own state
+	const phase = $derived.by((): { phase: AgenticPhase; since: number } | null => {
+		if (!running) return null;
+
+		const executing = agenticStore.getExecutingToolCallId(convId);
+
+		if (executing) {
+			return { phase: 'tool', since: agenticStore.getToolCallStartedAt(convId, executing) ?? Date.now() };
+		}
+
+		return { phase: 'model', since: agenticStore.getStartedAt(convId) ?? Date.now() };
+	});
 
 	// the elapsed time in the phase line moves once a second while something runs
 	let now = $state(Date.now());

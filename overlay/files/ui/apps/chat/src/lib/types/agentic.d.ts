@@ -1,5 +1,4 @@
 import type {
-	ApiChatCompletionRequest,
 	ApiChatCompletionToolCall,
 	ApiChatMessageContentPart,
 	ApiChatMessageData
@@ -25,15 +24,6 @@ export interface AgenticConfig {
 	enabled: boolean;
 	maxTurns: number;
 }
-
-/**
- * How the model's tool calls are gated. Selectable from the chat form's
- * permission-mode combobox (next to the add button).
- */
-export type PermissionMode =
-	| 'manual'
-	| 'accept-edits'
-	| 'auto';
 
 /**
  * Tool call payload for agentic messages.
@@ -68,32 +58,15 @@ export type AgenticMessage =
 	  };
 
 export type AgenticAssistantMessage = Extract<AgenticMessage, { role: MessageRole.ASSISTANT }>;
-export type AgenticToolCallList = NonNullable<AgenticAssistantMessage['tool_calls']>;
-
-export type AgenticChatCompletionRequest = Omit<ApiChatCompletionRequest, 'messages'> & {
-	messages: AgenticMessage[];
-	stream: true;
-	tools?: ApiChatCompletionRequest['tools'];
-};
-
 /**
  * The tool call the loop is asking to run. The id names that exact call, so a
  * card can show what would run, not a same-named call sitting next to it.
- * llama-cpp-integrations: `strict` asks every time (a permission mode that allows
- * nothing by itself, or a call the mode never allows).
  */
 export interface PendingPermissionRequest {
 	serverLabel: string;
-	strict?: boolean;
 	toolCallId: string;
 	toolName: string;
 }
-
-/**
- * llama-cpp-integrations: what a running agentic flow is doing right now, in the order a
- * tool turn goes through them. Shown to the user so a stall says what it is waiting for.
- */
-export type AgenticPhase = 'model' | 'device' | 'permission' | 'backup' | 'tool';
 
 /**
  * Per-conversation agentic session state.
@@ -121,10 +94,6 @@ export interface AgenticSession {
 	startedAt: number | null;
 	/** When each call of the running flow started (ms since epoch), by tool call id. */
 	toolCallStartedAt: Record<string, number>;
-	/** llama-cpp-integrations: what the running flow is doing now; null when idle. */
-	phase: AgenticPhase | null;
-	/** `Date.now()` when `phase` began; null when idle. */
-	phaseSince: number | null;
 }
 
 /**
@@ -172,11 +141,6 @@ export interface AgenticFlowCallbacks {
 	) => Promise<void>;
 	/** Create a new assistant message for the next agentic turn */
 	createAssistantMessage?: () => Promise<DatabaseMessage>;
-	/**
-	 * The context is full and shortening cannot free enough: summarize the chat
-	 * and return the history to continue from, or null if that is not possible.
-	 */
-	compactContext?: () => Promise<DatabaseMessage[] | null>;
 	/** Entire agentic flow is complete */
 	onFlowComplete?: (timings?: ChatMessageTimings) => void;
 	/** Error during flow */
@@ -185,6 +149,13 @@ export interface AgenticFlowCallbacks {
 	onTimings?: (timings?: ChatMessageTimings, promptProgress?: ChatMessagePromptProgress) => void;
 	/** An agentic turn (LLM + tool execution) completed - intermediate timing update */
 	onTurnComplete?: (intermediateTimings: ChatMessageTimings) => void;
+	/**
+	 * Before each step of the run, with the last request's timings: resolve the messages the step
+	 * sends instead, e.g. once the conversation was compacted, or nothing to send them as they are.
+	 */
+	prepareTurn?: (
+		lastTimings: ChatMessageTimings | undefined
+	) => Promise<ApiChatMessageData[] | undefined>;
 }
 
 /**
@@ -238,6 +209,8 @@ export interface SteeringMessage {
  * Represents a parsed section of agentic content for display
  */
 export interface AgenticSection {
+	/** llama-cpp-integrations: the assistant message the section came from (set on reasoning sections). */
+	messageId?: string;
 	type: AgenticSectionType;
 	content: string;
 	toolName?: string;
@@ -252,8 +225,6 @@ export interface AgenticSection {
 	 *  currently-executing tool, e.g. to drive live-streaming UI state
 	 *  by matching against agenticStore.getExecutingToolCallId. */
 	toolCallId?: string;
-	/** The assistant message the section came from (set on reasoning sections). */
-	messageId?: string;
 	wasInterrupted?: boolean;
 }
 
@@ -287,3 +258,9 @@ export type ContinueIntent =
 	| { kind: ContinueIntentKind.APPEND_TEXT }
 	| { kind: ContinueIntentKind.RERUN_TURN; truncateAfter: number }
 	| { kind: ContinueIntentKind.NEXT_TURN; truncateAfter: number };
+
+/**
+ * llama-cpp-integrations: what a running agentic flow is doing right now, in the order a
+ * tool turn goes through them. Shown to the user so a stall says what it is waiting for.
+ */
+export type AgenticPhase = 'model' | 'device' | 'permission' | 'backup' | 'tool';

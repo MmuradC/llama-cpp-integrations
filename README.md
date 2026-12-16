@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
-  <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1"><img src="https://img.shields.io/badge/llama.cpp-v1.1.1-informational" alt="Pinned llama.cpp release"></a>
+  <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/llama.cpp-v1.2.0-informational" alt="Pinned llama.cpp release"></a>
 </p>
 
 <p align="center">
@@ -26,24 +26,24 @@
 This project adds features to
 [llama.cpp](https://github.com/ggml-org/llama.cpp), above all support for remote model APIs.
 
-It is applied to a llama.cpp release checkout (v1.1.1) and compiled by the normal CMake
+It is applied to a llama.cpp release checkout (v1.2.0) and compiled by the normal CMake
 build, so the web UI still ships through `llama-server`, with one small Python
 backend next to it.
 
 ## Features
 
 - **Providers.** Use remote models through their APIs next to your local ones, and pin the ones you want.
-- **Group settings.** llama.cpp's Groups, with instructions, memories, working directory, model and permission mode that new chats in a group inherit, plus incognito chats.
+- **Group settings.** llama.cpp's Groups, with instructions, memories, working directory, model and permission mode (Always ask or Auto) that new chats in a group inherit, plus incognito chats.
 - **Side Sections.** Reasoning, running work and media beside the chat.
 - **Device Sync.** Conversations and groups shared between your devices, and tools on remote machines.
 - **Notifications.** Know when a reply is ready or waits for you.
 - **Skills and Memory.** Add, edit and delete skills; the model keeps notes between chats.
 - **Split.** Two chats side by side.
 
-Also included: agent permission modes (Manual, Accept Edits, Auto), a task plan
-card, `ask_user` questions and file undo. Conversation compaction (`/compact`), the
-context gauge and background shell tasks are llama.cpp's own since v1.1.1, so the
-package uses those instead of shipping its own.
+Also included: a task plan card, `ask_user` questions and file undo. Conversation
+compaction (`/compact`), the context gauge, background shell tasks and the tool
+permission modes (Always ask, Auto, Bypass) are llama.cpp's own, so the package
+uses those instead of shipping its own.
 
 ## Showcase
 
@@ -191,7 +191,7 @@ llama.cpp release, so check that exact tag out.
 ```bash
 git clone https://github.com/MmuradC/llama-cpp-integrations.git
 git clone https://github.com/ggml-org/llama.cpp.git
-git -C llama.cpp checkout v1.1.1
+git -C llama.cpp checkout v1.2.0
 python3 llama-cpp-integrations/install.py llama.cpp --setup-backend --build-ui
 ```
 

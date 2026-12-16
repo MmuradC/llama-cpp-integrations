@@ -505,10 +505,24 @@ def main(argv: list[str]) -> int:
 
     install_panel(root, args.force, state, previous)
     dropped = remove_dropped_files(root, manifest, previous)
+    shipped = {entry["target"] for entry in manifest["files"]}
+
+    def still_ours(record: dict) -> bool:
+        # A file this release no longer ships that is not what the earlier install wrote
+        # any more (a new base put its own version there) is not recorded: uninstalling
+        # would otherwise try to restore a backup of the OLD base over it.
+        if record.get("target") in shipped:
+            return True
+
+        try:
+            return file_sha256(safe_target(root, record["target"])) == record.get("result_sha256")
+        except Exception:
+            return False
+
     earlier = {
         r.get("target"): r
         for r in (previous or {}).get("files", [])
-        if isinstance(r, dict) and r.get("target") not in dropped
+        if isinstance(r, dict) and r.get("target") not in dropped and still_ours(r)
     }
     state_path = root / "panel" / STATE_NAME
 

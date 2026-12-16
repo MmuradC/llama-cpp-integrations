@@ -5,7 +5,6 @@
  */
 import type { Component } from 'svelte';
 import ModelsManager from '#lib/components/app/models/ModelsManager/ModelsManager.svelte';
-import { SettingsMcpServers } from '#lib/components/app/settings/index.ts';
 import ProvidersPage from '../ProvidersPage.svelte';
 import DataPage from '../DataPage.svelte';
 import IntegrationsPage from '../IntegrationsPage.svelte';
@@ -23,7 +22,6 @@ export type GlanceKey =
 	| 'manager'
 	| 'providers'
 	| 'data'
-	| 'mcp'
 	| 'integrations'
 	| 'nim'
 	| 'opencode'
@@ -69,8 +67,6 @@ export const GLANCE_ENTRIES: Record<GlanceKey, GlanceEntry> = {
 	providers: { title: 'Providers', Component: ProvidersPage, href: '#/panel/providers', peekOnly: true },
 	data: { title: 'Data', Component: DataPage, href: '#/panel/data', peekOnly: true },
 	integrations: { title: 'Integrations', Component: IntegrationsPage, href: '#/panel/integrations', peekOnly: true },
-	// No route: MCP servers live in a dialog, and this peek replaces it.
-	mcp: { title: 'MCP Servers', Component: SettingsMcpServers },
 	nim: { title: 'NVIDIA NIM', Component: NimPage, href: '#/nim', peekOnly: true },
 	evren: { title: 'Evren', Component: EvrenPage, href: '#/evren', peekOnly: true },
 	opencode: { title: 'OpenCode', Component: OpenCodePage, href: '#/opencode', peekOnly: true },

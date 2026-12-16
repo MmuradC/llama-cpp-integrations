@@ -1,7 +1,7 @@
 # Troubleshooting
 
 **`does not match the pinned llama.cpp base` / `is missing; this does not look
-like the pinned checkout`** - the checkout is not at `v1.1.1`. Use a clean
+like the pinned checkout`** - the checkout is not at `v1.2.0`. Use a clean
 checkout of that release. If you intentionally modified those files, `--force`
 backs them up and replaces them.
 
@@ -42,7 +42,7 @@ Linux. Set it to the user unit name, e.g. `sd-server.service`.
 
 ## Known limits
 
-- The package is pinned to `v1.1.1`. A newer checkout is refused by hash;
+- The package is pinned to `v1.2.0`. A newer checkout is refused by hash;
   rebuilding the package for a new commit is a maintainer task, not something
   the installer can do.
 - The prebuilt UI bundle fixes the panel port at 9010. Other ports require

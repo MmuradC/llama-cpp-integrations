@@ -7,10 +7,10 @@
  * resolvePermission/resolveContinue. Owned by agenticStore, no host coupling.
  */
 
-import { EDIT_APPROVED_TOOLS } from '#lib/constants/agentic.constants.ts';
 import { ToolPermissionDecision, ToolSource } from '#lib/enums/index.ts';
+import { CLIENT_TOOLS_SAFE } from '#lib/utils/client-tools.ts';
 // direct imports between stores, not via the barrel, to avoid circular deps
-import { permissionModeStore } from '#lib/stores/permission-mode.svelte.ts';
+import { conversationsStore } from '#lib/stores/conversations/index.svelte.ts';
 import { permissionsStore } from '#lib/stores/permissions.svelte.ts';
 import { toolsStore } from '#lib/stores/tools.svelte.ts';
 import type {
@@ -18,7 +18,6 @@ import type {
 	PendingPermissionRequest,
 	SteeringMessage
 } from '#lib/types/index.ts';
-import { CLIENT_TOOLS_SAFE, CLIENT_TOOLS_WRITE } from '#lib/utils/client-tools.ts';
 import { SvelteMap } from 'svelte/reactivity';
 
 export interface PendingQuestion {
@@ -194,47 +193,24 @@ export class AgenticGates {
 	): Promise<ToolPermissionDecision> {
 		const permissionKey = toolsStore.getPermissionKey(toolName);
 
-		const mode = permissionModeStore.getModeFor(conversationId);
-		// Manual asks every time: a stored "always allow" answer stays for
-		// the other modes but does not count here, and no new one is stored.
-		const strict = mode === 'manual';
-
-		if (!strict && permissionKey && permissionsStore.hasTool(permissionKey)) {
+		// llama-cpp-integrations: the panel's read-only tools (ask_user, memory_list, ...) never ask
+		if (toolsStore.getToolSource(toolName) === ToolSource.PANEL && CLIENT_TOOLS_SAFE.has(toolName)) {
 			return ToolPermissionDecision.ONCE;
 		}
+		// the run's own conversation decides, not the one on screen: a run goes on in the background
+		const conversation =
+			conversationsStore.conversations.find((c) => c.id === conversationId) ?? null;
 
-		// llama-cpp-integrations: the panel's own browser-side tools (memory, ask_user, file
-		// undo): reading and asking are always fine; changing notes or files follows the
-		// same leniency as editing files does.
-		if (toolsStore.getToolSource(toolName) === ToolSource.BROWSER) {
-			if (CLIENT_TOOLS_SAFE.has(toolName)) return ToolPermissionDecision.ONCE;
-
-			if (CLIENT_TOOLS_WRITE.has(toolName) && (mode === 'auto' || mode === 'accept-edits')) {
-				return ToolPermissionDecision.ONCE;
-			}
-		}
-
-		// Auto approves every call without prompting.
-		if (mode === 'auto') {
-			return ToolPermissionDecision.ONCE;
-		}
-
-		// Accept Edits auto-approves the built-in file edit tools only; other
-		// tools (notably shell and MCP) still prompt.
 		if (
-			mode === 'accept-edits' &&
-			EDIT_APPROVED_TOOLS.has(toolName) &&
-			toolsStore.getToolSource(toolName) === ToolSource.SERVER
+			permissionsStore.runsWithoutAsking(
+				permissionKey,
+				conversationsStore.preferences.permissionMode(conversation)
+			)
 		) {
 			return ToolPermissionDecision.ONCE;
 		}
 
-		this.pendingPermissions.set(conversationId, {
-			serverLabel,
-			...(strict ? { strict } : {}),
-			toolCallId,
-			toolName
-		});
+		this.pendingPermissions.set(conversationId, { serverLabel, toolCallId, toolName });
 
 		return new Promise<ToolPermissionDecision>((resolve) => {
 			if (signal?.aborted) {
@@ -246,12 +222,6 @@ export class AgenticGates {
 
 			this.permissionResolvers.set(conversationId, (decision) => {
 				this.pendingPermissions.set(conversationId, null);
-
-				if (strict && decision !== ToolPermissionDecision.DENY) {
-					resolve(ToolPermissionDecision.ONCE);
-
-					return;
-				}
 
 				if (decision === ToolPermissionDecision.ALWAYS && permissionKey) {
 					permissionsStore.allowTool(permissionKey);

@@ -14,21 +14,20 @@ import { PANEL_ORIGIN } from '../panel-origin';
 
 import { browser } from '$app/env';
 import { goto } from '$app/navigation';
-import {
-	PERMISSION_MODE_LABELS,
-	ROUTES
-} from '#lib/constants/index.ts';
-import { ChatFormCommandAction, MessageRole } from '#lib/enums/index.ts';
+import { ROUTES } from '#lib/constants/index.ts';
+import { MessageRole, ToolPermissionMode } from '#lib/enums/index.ts';
+import type { ComposerCommand } from '#lib/extensions/points/composer.ts';
+import { mcpStore } from '#lib/extensions/mcp/stores/index.svelte.ts';
 import { DatabaseService } from '#lib/services/database.service.ts';
 import { RouterService } from '#lib/services/router.service.ts';
 import {
+	agenticStore,
 	chatStore,
 	contextStatsStore,
 	conversationsStore,
 	deviceStore,
-	mcpStore,
 	modelsStore,
-	permissionModeStore,
+	permissionsStore,
 	settingsStore,
 	toolsStore,
 	uiStore
@@ -40,8 +39,7 @@ import { splitScreen } from '../split-screen/store.svelte';
 import { notifications } from '../notifications/watch.svelte';
 	import { getChatDevice, setChatDevice } from '../store/chatDevice';
 	import { getJson } from '../store/net';
-import type { PermissionMode } from '#lib/types/agentic.js';
-import type { ChatFormCommand, DatabaseConversation } from '#lib/types/index.ts';
+import type { DatabaseConversation } from '#lib/types/index.ts';
 import {
 	describeSize,
 	formatChars,
@@ -162,9 +160,7 @@ function isGenerating(): boolean {
 	const id = activeConversationId();
 
 	if (!id) return false;
-	if (chatStore.getChatStreaming(id) !== undefined) return true;
-
-	return chatStore.getAllLoadingChats().includes(id);
+	return agenticStore.isRunning(id) || chatStore.isChatLoading(id);
 }
 
 /** What `/delete` plans against: the active branch (what the user sees), the whole conversation (a cascade reaches hidden branch variants) and the compaction pointer. Null when no conversation is open. */
@@ -726,46 +722,26 @@ const COMMANDS: PanelCommand[] = [
 		}
 	},
 	{
-		description: 'MCP servers',
-		disabled: () => false,
-		icon: Plug,
-		keywords: ['tools', 'servers'],
-		name: 'mcp',
-		run: () => {
-			// The same peek the sidebar's MCP button opens; the app has no
-			// `#/mcp-servers` page to navigate to.
-			glance.open('mcp');
-		}
-	},
-	{
 		description: 'Tool approval mode',
 		disabled: () => false,
 		icon: ShieldCheck,
-		keywords: ['manual', 'auto', 'accept edits', 'plan', 'gates', 'approval'],
+		keywords: ['ask', 'auto', 'bypass', 'gates', 'approval'],
 		name: 'permissions',
 		run: (args) => {
-			const modes = Object.keys(PERMISSION_MODE_LABELS) as PermissionMode[];
-			// `/permissions accept edits` as well as the canonical
-			// `accept-edits`: typed arguments pick up prose spacing.
-			const requested = args.trim().toLowerCase().replace(/\s+/g, '-');
+			const modes = [ToolPermissionMode.AUTO, ToolPermissionMode.ASK] as const;
+			const requested = args.trim().toLowerCase();
 
 			if (!requested) {
-				// the open chat's mode, like the picker: a chat with its own mode
-				// does not follow the global one
-				const current = permissionModeStore.getModeFor(activeConversationId());
-
 				toast.message('Permission mode', {
-					description: `Currently "${PERMISSION_MODE_LABELS[current]}". Change it with ${modes
+					description: `Currently "${permissionsStore.mode}". Change it with ${modes
 						.map((m) => `/permissions ${m}`)
-						.join(', ')}.`
+						.join(', ')}. Bypass is set from the chat form, with its confirmation.`
 				});
 
 				return;
 			}
 
-			const match =
-				modes.find((m) => m === requested) ??
-				modes.find((m) => m.startsWith(requested));
+			const match = modes.find((m) => m === requested || m.startsWith(requested));
 
 			if (!match) {
 				toast.error(`Unknown mode "${args.trim()}" - try ${modes.join(', ')}`);
@@ -773,8 +749,8 @@ const COMMANDS: PanelCommand[] = [
 				return;
 			}
 
-			permissionModeStore.setModeFor(activeConversationId(), match);
-			toast.success(`Permission mode: ${PERMISSION_MODE_LABELS[match]}`);
+			permissionsStore.setMode(match);
+			toast.success(`Permission mode: ${match}`);
 		}
 	},
 	{
@@ -929,17 +905,17 @@ const COMMANDS: PanelCommand[] = [
 ];
 
 /**
- * The panel's commands in the shape the WebUI registry expects, each with `ChatFormCommandAction.PANEL`. The dispatcher routes on name; the picker filters on name, description and keywords.
- * Called from a `$derived` in the in-tree hook, so `disabled` predicates are evaluated on every re-evaluation, not stored.
+ * The panel's commands as composer commands: the extension (../extension) contributes them to the
+ * chat form's `/` picker. `isEnabled` is read reactively, so `disabled` predicates run on every look.
  */
-export function getPanelCommands(): ChatFormCommand[] {
+export function panelComposerCommands(): ComposerCommand[] {
 	return COMMANDS.map((command) => ({
-		action: ChatFormCommandAction.PANEL,
 		description: command.description,
-		disabled: command.disabled(),
-		icon: command.icon,
+		isEnabled: () => !command.disabled(),
 		keywords: command.keywords,
-		name: command.name
+		name: command.name,
+		run: (_composer, args) => runPanelCommand(command.name, args),
+		takesArgument: true
 	}));
 }
 

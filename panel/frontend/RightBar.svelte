@@ -18,12 +18,13 @@
 	import { Badge } from '@ggml-org/llama-ui/ui/badge';
 	import { Button } from '@ggml-org/llama-ui/ui/button';
 		import { ScrollArea } from '@ggml-org/llama-ui/ui/scroll-area';
+	import * as Tooltip from '@ggml-org/llama-ui/ui/tooltip';
+	import { glance } from './glance/store.svelte';
 	// The left aside's own icon size, so the two bars cannot drift apart.
 	import { ICON_CLASS_DEFAULT } from '#lib/constants/index.ts';
 	import { TooltipSide } from '#lib/enums/index.ts';
 	// Always-mounted side effects (per-chat permission modes) and the Projects
-	// UI: both panel-owned, see ./chat-permission/ and ./projects/ (group settings).
-	import ChatPermissionSync from './chat-permission/ChatPermissionSync.svelte';
+	// UI: panel-owned, see ./projects/ (group settings).
 	// Shared-store engine: write-through, live feed, chat lock, device heartbeat.
 	import StoreSync from './store/StoreSync.svelte';
 	import AutoReload from './store/AutoReload.svelte';
@@ -94,10 +95,14 @@
 	const fetchFailed = $derived(backgroundTasks.failed);
 	let isExpanded = $state(false);
 
-	// Desktop only, as on the left: collapsed, the panel keeps its full width
-	// floating over the page and shows only the mark until it is peeked at.
-	const isFloating = $derived(!isExpanded && !deviceStore.isMobile);
-	const isStripHidden = $derived(isFloating && !isPeeking);
+	// Desktop only, as llama.cpp's left sidebar: collapsed, the panel is a rail of round keys
+	// that stays on screen (it used to hide until peeked at, so it vanished over a chat).
+	const isRail = $derived(!isExpanded && !deviceStore.isMobile);
+	const isFloating = $derived(false);
+	const isStripHidden = $derived(false);
+
+	// the same keys and hover fill as the left rail (SidebarNavigationActions)
+	const RAIL_KEY_CLASS = 'size-9 rounded-full backdrop-blur-none! hover:bg-card! dark:hover:bg-muted-foreground/15!';
 
 	let asideEl: HTMLElement | undefined = $state(undefined);
 
@@ -114,7 +119,7 @@
 	}
 
 	function peek(): void {
-		if (!isPeekSuppressed) isPeeking = true;
+		// the rail is always shown: nothing to peek at
 	}
 
 	function handleAsideFocusOut(event: FocusEvent): void {
@@ -180,7 +185,6 @@
 {#if !hideWhenLeftOpen}
 <!-- Mounted regardless of the panel's expanded state: it drives per-chat
      permission modes, which must work while the panel is closed. -->
-<ChatPermissionSync />
 
 <!-- The shared store: every write mirrored out, every remote change applied. -->
 <StoreSync />
@@ -212,15 +216,14 @@
 		'fixed md:sticky top-2 right-2 md:right-0 md:mr-2 md:mt-2 pt-2 z-10 md:z-20 shrink-0',
 		// No `md:w-auto` in this array: the generated stylesheet put it after `md:w-72`, so the expanded panel sized to its content (~620 px with a long model name) instead of the left sidebar's 288 px. On desktop the panel is always 288 px; collapsed it floats over the page (the negative margin leaves a 3rem slot) and shows only the mark until peeked. On a phone the collapsed strip is narrow and the expanded drawer full-width.
 		isExpanded ? 'w-[calc(100dvw-1rem)]' : 'w-12',
-		'md:w-72',
-		isFloating && 'md:-ml-60',
+		isExpanded ? 'md:w-(--sidebar-width)' : 'md:w-12',
 		'md:h-[calc(100dvh-1.125rem)]',
 		isExpanded && 'h-[calc(100dvh-1rem)]',
-		'rounded-3xl md:rounded-2xl',
+		'rounded-3xl md:rounded-(--surface-sidebar-radius)',
 		'flex flex-col',
 		'md:transition-[width,padding,margin,background-color,box-shadow,backdrop-filter] md:duration-200 md:ease-out',
 		isExpanded && 'max-md:bg-background max-md:shadow-md',
-		(isExpanded || (isFloating && isPeeking)) && 'md:sidebar-surface',
+		isExpanded && 'md:sidebar-surface',
 		isStripHidden && 'md:pointer-events-none',
 		isExpanded && 'is-expanded',
 		// the search page puts its close button where the phone's mark floats
@@ -266,7 +269,50 @@
 	<!-- On a desktop the content stays mounted while collapsed, faded out and
 	     inert, so a peek only fades it in (the left aside's strip does the same);
 	     a phone mounts it with its drawer. -->
-	{#if isExpanded || !deviceStore.isMobile}
+	{#if isRail}
+		<!-- collapsed on a desktop: the rail, one round key per destination, as on the left -->
+		<div class="mt-2 flex flex-col items-center gap-1.5 pt-1" data-testid="right-rail">
+			{#snippet railKey(label: string, Icon: Component, onclick: () => void, active = false)}
+				<Tooltip.Root>
+					<Tooltip.Trigger>
+						{#snippet child({ props })}
+							<Button
+								{...props}
+								aria-label={label}
+								class="{RAIL_KEY_CLASS} {active ? 'selected-row-surface text-accent-foreground' : ''}"
+								onclick={onclick}
+								size="icon"
+								variant="ghost"
+							>
+								<Icon class={ICON_CLASS_DEFAULT} />
+							</Button>
+						{/snippet}
+					</Tooltip.Trigger>
+
+					<Tooltip.Content side={TooltipSide.LEFT}>
+						<p>{label}</p>
+					</Tooltip.Content>
+				</Tooltip.Root>
+			{/snippet}
+
+			{@render railKey(
+				incognitoState === 'active'
+					? 'End incognito chat'
+					: incognitoState === 'pending'
+						? 'Cancel incognito chat'
+						: 'Start an incognito chat',
+				EyeOff,
+				incognitoState === 'active' ? leaveIncognito : incognitoState === 'pending' ? cancelIncognito : beginIncognito,
+				incognitoState !== 'none'
+			)}
+			{@render railKey('Providers', Plug, () => glance.toggle('providers'), isRailItemActive('#/panel/providers'))}
+			{@render railKey('Data', Database, () => glance.toggle('data'), isRailItemActive('#/panel/data'))}
+			{@render railKey('Integrations', SlidersHorizontal, () => glance.toggle('integrations'), isRailItemActive('#/panel/integrations'))}
+			{#if tasks && tasks.tasks.length > 0}
+				{@render railKey(`${tasks.tasks.length} background task(s)`, LoaderCircle, () => (isExpanded = true))}
+			{/if}
+		</div>
+	{:else if isExpanded || !deviceStore.isMobile}
 		<ScrollArea
 			class="mt-2 h-full md:transition-opacity md:duration-150 md:ease-out {isStripHidden
 				? 'md:invisible md:opacity-0'

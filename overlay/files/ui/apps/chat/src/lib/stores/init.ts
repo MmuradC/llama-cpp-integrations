@@ -1,12 +1,13 @@
 // direct imports, not via the barrel, to avoid circular deps
 import { conversationsStore } from './conversations/index.svelte';
 import { groupsStore } from './groups.svelte';
-import { permissionModeStore } from './permission-mode.svelte';
 import { permissionsStore } from './permissions.svelte';
 import { settingsStore } from './settings/index.svelte';
 import { tabsStore } from './tabs.svelte';
 import { toolsStore } from './tools.svelte';
 import { versionStore } from './version.svelte';
+import { BUILT_IN_EXTENSIONS } from '#lib/extensions/builtin.ts';
+import { extensions } from '#lib/extensions/index.ts';
 import { MigrationService } from '#lib/services/migration.service.ts';
 import { validateApiKey } from '#lib/utils/api-key-validation.ts';
 import { browser } from '$app/env';
@@ -35,7 +36,19 @@ export function initStores(): Promise<void> {
 		settingsStore.initialize();
 		permissionsStore.initialize();
 		toolsStore.initialize();
-		void permissionModeStore.initialize();
+
+		// extensions start once the settings they read are in place, without holding
+		// the app back: what they contribute shows up as it lands, and a flow waits for it
+		for (const manifest of BUILT_IN_EXTENSIONS) extensions.register(manifest);
+
+		// llama-cpp-integrations: the panel's own tools and commands
+		extensions.register({
+			id: 'llama-cpp-integrations',
+			load: () => import('@mcp-panel/extension/index.ts')
+		});
+
+		void extensions.activateAll();
+
 		void versionStore.initialize();
 		void groupsStore.initialize();
 
