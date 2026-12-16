@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Lives outside llama.cpp's source tree (see ../README.md). Reads from a small local backend (server.py) that does its own MCP handshake per server instead of trusting the bridge's static "configured" flag.
-	// Styling and collapse follow SidebarNavigation.svelte (llama.cpp v1.1.1), mirrored to the right: the same glass surface (sidebar-surface), the brand mark in a round key at the outer edge as the toggle (PanelRightOpen/PanelRightClose on hover), and on desktop a collapsed state that shows only the mark, peeks the panel in on hover and pins it on click.
+	// Styling and collapse follow SidebarNavigation.svelte (llama.cpp v1.2.0), mirrored to the right: the same glass surface (sidebar-surface), the brand mark in a round key at the outer edge as the toggle (PanelRightOpen/PanelRightClose on hover), and on desktop a collapsed state that shows only the mark, peeks the panel in on hover and pins it on click.
 	// The two icons come in as props, not an `@lucide/svelte` import: this file is outside ui/apps/chat, so a bare specifier resolves node_modules from its own path. A path alias "fixes" that but is a global Vite alias and broke @lucide/svelte's subpath icon imports for the whole app. Importing in +layout.svelte (inside ui/apps/chat) and passing the icons down avoids that.
 	import type { Component } from 'svelte';
 	import { ActionIcon } from '#lib/components/app/index.ts';

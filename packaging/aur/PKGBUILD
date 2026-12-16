@@ -9,7 +9,7 @@
 #   LLAMA_CMAKE_FLAGS="-DGGML_VULKAN=ON" makepkg -si
 
 pkgname=llama-cpp-integrations-git
-pkgver=0.1.1
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="llama.cpp server with an integrations panel: providers, groups, skills, notifications"
 arch=('x86_64' 'aarch64')
@@ -20,7 +20,7 @@ depends=('python' 'gcc-libs' 'glibc' 'openssl')
 makedepends=('git' 'cmake' 'nodejs>=24' 'npm')
 provides=('llama-cpp-integrations')
 conflicts=('llama-cpp-integrations')
-_llama_commit=1579b02545274244eb159d204218d8dfab37baf0  # llama.cpp v1.1.1
+_llama_commit=7b923e60af99239b876f33c192b736623ab573cf  # llama.cpp v1.2.0
 source=("integrations::git+$url.git"
         "llama.cpp::git+https://github.com/ggml-org/llama.cpp.git#commit=$_llama_commit")
 sha256sums=('SKIP' 'SKIP')
